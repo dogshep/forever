@@ -24,6 +24,7 @@ const KINDS = {
 const DUNGEON_ZONE = 1;
 const RAID_ZONE = 2;
 
+const WOWHEAD_NPC = 1;
 const WOWHEAD_PROFESSIONS = { 164: 2, 165: 8, 171: 1, 186: 9, 197: 11, 202: 4, 333: 3 };
 
 const battleground = (key, side, what = '') => ({ path: ['battleground', key], label: `Battleground: ${places.battlegrounds[key].name}${what}`, side });
@@ -47,7 +48,7 @@ class Sources {
 		const key = entry.effectId ? `e${entry.effectId}:${entry.type}:${entry.phase}` : entry.id;
 		let found = this.cache.get(key);
 		if (!found) {
-			const listed = entry.sources?.length ? this.#fromDatabase(entry) : this.#fromWowhead(this.wowhead.get(entry.id));
+			const listed = entry.sources?.length ? this.#fromDatabase(entry) : this.#fromWowhead(entry);
 			found = listed.length ? listed : [{ path: ['unknown'], label: 'No known source', side: 0 }];
 			this.cache.set(key, found);
 		}
@@ -56,7 +57,7 @@ class Sources {
 
 	#fromDatabase(entry) {
 		const pvp = entry.sources.some(source => source.pvp);
-		const found = entry.sources.map(source => this.#source(source, pvp)).filter(Boolean);
+		const found = entry.sources.map(source => this.#source(source, entry.sources, pvp)).filter(Boolean);
 		if (pvp && !found.some(({ path: [kind] }) => kind === 'battleground')) {
 			const named = Object.entries(places.battlegrounds).find(([, { itemNames }]) => new RegExp(itemNames).test(entry.name));
 			const side = this.#pvpSide(entry);
@@ -77,7 +78,11 @@ class Sources {
 		return 0;
 	}
 
-	#source(source, pvp) {
+	#soldBy({ npcName, zoneId }) {
+		return `${npcName}${zoneId ? ` (${this.data.zoneName(zoneId)})` : ''}`;
+	}
+
+	#source(source, all, pvp) {
 		if (source.drop) {
 			const { npcId, otherName, category } = source.drop;
 			const npc = this.data.npcs.get(npcId);
@@ -93,14 +98,17 @@ class Sources {
 		// Any other vendor or reputation that sells PvP gear is how the PvP source hands it out.
 		if (pvp) return null;
 		if (source.soldBy) {
-			const { npcName, zoneId, faction } = source.soldBy;
-			return { path: ['vendor', String(zoneId ?? 0)], label: `Vendor: ${npcName}${zoneId ? ` (${this.data.zoneName(zoneId)})` : ''}`, side: faction ?? 0 };
+			// The vendor of reputation gear is how the reputation hands it out, so it is no source of its own.
+			if (all.some(({ rep }) => rep)) return null;
+			return { path: ['vendor', String(source.soldBy.zoneId ?? 0)], label: `Vendor: ${this.#soldBy(source.soldBy)}`, side: source.soldBy.faction ?? 0 };
 		}
 		if (source.rep) {
 			const { repFactionId, repLevel, factionId } = source.rep;
 			const name = this.data.factions.get(repFactionId)?.name ?? places.raidFactions[repFactionId] ?? `Faction ${repFactionId}`;
 			const keyPath = places.raidFactions[repFactionId] ? ['raid', `rep-${repFactionId}`] : ['rep', String(repFactionId)];
-			return { path: keyPath, label: `Reputation: ${name}${REP_LEVELS[repLevel] ? ` (${REP_LEVELS[repLevel]})` : ''}`, side: factionId ?? 0 };
+			const sellers = all.filter(({ soldBy }) => soldBy).map(({ soldBy }) => this.#soldBy(soldBy));
+			const label = `Reputation: ${name}${REP_LEVELS[repLevel] ? ` (${REP_LEVELS[repLevel]})` : ''}${sellers.length ? `, sold by ${sellers.join(' or ')}` : ''}`;
+			return { path: keyPath, label, side: factionId ?? 0 };
 		}
 		return null;
 	}
@@ -124,23 +132,25 @@ class Sources {
 		return { path: ['quest', this.data.zones.has(zoneId) ? String(zoneId) : 'other'], label, side };
 	}
 
-	#fromWowhead(result) {
+	// Wowhead's answer in the shape of the sim's own sources, so both are sorted by the same rules.
+	#fromWowhead(entry) {
+		const result = this.wowhead.get(entry.id);
 		if (!result?.found) return [];
-		return result.source
+		const { source: codes, sourcemore, reputation } = result;
+		const sources = codes
 			.map((code, index) => {
-				const more = result.sourcemore[index] ?? result.sourcemore[0] ?? {};
-				if (code === 1) {
-					const profession = WOWHEAD_PROFESSIONS[more.s] ?? 0;
-					return { path: ['crafted', String(profession)], label: `Crafted: ${PROFESSIONS[profession] ?? 'unknown profession'}`, side: 0 };
-				}
-				if (code === 2) return this.#drop(more.z, more.ti, more.n);
-				if (code === 3) return { path: ['rank'], label: 'PvP reward', side: 0 };
-				if (code === 4) return this.#quest({ name: more.n ?? 'unknown', zoneId: more.z });
-				if (code === 5) return { path: ['vendor', String(more.z ?? 0)], label: `Vendor: ${more.n ?? 'unknown'}`, side: 0 };
+				const more = sourcemore[index] ?? sourcemore[0] ?? {};
+				if (code === 1) return { crafted: { profession: WOWHEAD_PROFESSIONS[more.s] ?? 0 } };
+				if (code === 2) return { drop: { npcId: more.t === WOWHEAD_NPC ? more.ti : undefined, otherName: more.n, zoneId: more.z } };
+				if (code === 3) return { pvp: {} };
+				if (code === 4) return { quest: { name: more.n ?? 'unknown', zoneId: more.z } };
+				if (code === 5) return { soldBy: { npcId: more.ti, npcName: more.n ?? 'unknown', zoneId: more.z } };
 				return null;
 			})
-			.filter(Boolean)
-			.map(source => ({ ...source, label: `${source.label} (from Wowhead)` }));
+			.filter(Boolean);
+		// A drop or a quest reward can need a reputation to wear, which does not make the reputation a way to get it.
+		if (reputation && sources.every(({ soldBy, pvp }) => soldBy || pvp)) sources.push({ rep: reputation });
+		return this.#fromDatabase({ ...entry, sources }).map(source => ({ ...source, label: `${source.label} (from Wowhead)` }));
 	}
 
 	/** The tree of source filters with the number of items under each, for the given items and the sources a side has. */
@@ -191,10 +201,15 @@ class Wowhead {
 	async #fetch(id) {
 		const response = await this.fetchPage(`https://www.wowhead.com/forever/item=${id}&xml`, { headers: { 'User-Agent': 'gear-finder' } });
 		if (!response.ok) throw new Error(`Wowhead answered HTTP ${response.status}`);
-		const json = (await response.text()).match(/<json><!\[CDATA\[(.*?)\]\]><\/json>/s)?.[1];
+		const page = await response.text();
+		const read = tag => JSON.parse(`{${page.match(new RegExp(`<${tag}><!\\[CDATA\\[(.*?)\\]\\]></${tag}>`, 's'))?.[1] ?? ''}}`);
 		try {
-			const item = JSON.parse(`{${json}}`);
-			return item.name ? { found: true, source: item.source ?? [], sourcemore: item.sourcemore ?? [] } : { found: false };
+			const item = read('json');
+			if (!item.name) return { found: false };
+			const { reqfaction, reqrep } = read('jsonEquip');
+			// Wowhead counts the standings from 0, the sim's data from 1.
+			const reputation = reqfaction ? { repFactionId: reqfaction, repLevel: reqrep + 1 } : undefined;
+			return { found: true, source: item.source ?? [], sourcemore: item.sourcemore ?? [], reputation };
 		} catch {
 			return { found: false };
 		}

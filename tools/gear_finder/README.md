@@ -32,7 +32,8 @@ The result lists each slot's item, enchant and source, the next best items with 
 ### Rules the filters follow
 
 - An item stays while at least one of its sources is on.
-- PvP gear counts as PvP even when a vendor sells it.
+- PvP gear counts as PvP even when a vendor sells it. Gear for a battleground's reputation counts as that battleground.
+- Other reputation gear counts as reputation only, so **Vendors** doesn't bring it back. **Reputation** opens to each faction.
 - World bosses, raid reputations and quests for raid drops count as raids. Quests inside a battleground count as that battleground.
 - An item with no known source is off until you turn **Unknown source** on, own it, or look it up on Wowhead.
 - The lookup runs only when you press its button. It sends item ids and nothing else, and keeps the answers in `.engine/wowhead.json`.
