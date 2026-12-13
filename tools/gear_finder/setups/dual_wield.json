@@ -1,0 +1,6317 @@
+{
+ "raid": {
+  "parties": [
+   {
+    "players": [
+     {
+      "race": "RaceOrc",
+      "class": "ClassWarrior",
+      "equipment": {
+       "items": [
+        {
+         "id": 12640,
+         "enchant": 2543
+        },
+        {
+         "id": 15411,
+         "enchant": 856
+        },
+        {
+         "id": 22241
+        },
+        {
+         "id": 272414,
+         "enchant": 7667
+        },
+        {
+         "id": 252484,
+         "enchant": 1891
+        },
+        {
+         "id": 12936,
+         "enchant": 1885
+        },
+        {
+         "id": 15063,
+         "enchant": 8207
+        },
+        {
+         "id": 272403
+        },
+        {
+         "id": 15062,
+         "enchant": 2543
+        },
+        {
+         "id": 287033,
+         "enchant": 1887
+        },
+        {
+         "id": 272408
+        },
+        {
+         "id": 19325
+        },
+        {
+         "id": 22321
+        },
+        {
+         "id": 13965
+        },
+        {
+         "id": 22384,
+         "enchant": 1900
+        },
+        {
+         "id": 871,
+         "enchant": 1900
+        },
+        {
+         "id": 19107
+        }
+       ]
+      },
+      "consumables": {
+       "flaskId": 274274,
+       "foodId": 20452,
+       "explosiveId": 260814,
+       "mhImbueId": 12643,
+       "ohImbueId": 12404,
+       "potions": [
+        5631,
+        5633,
+        6048,
+        6049,
+        6050,
+        6051,
+        6052,
+        9224,
+        13442,
+        13456,
+        13457,
+        13458,
+        13459,
+        13460,
+        13461,
+        250932,
+        250933,
+        250934,
+        250935,
+        250936,
+        250937,
+        250938,
+        250939,
+        250940,
+        250941,
+        250942,
+        250943,
+        250951,
+        250953,
+        250954,
+        250955
+       ],
+       "extraIds": [
+        10646,
+        12451,
+        12460,
+        5206,
+        8410,
+        12217
+       ],
+       "elixirIds": [
+        13452
+       ],
+       "resourcePotId": 13442
+      },
+      "bonusStats": {
+       "stats": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "pseudoStats": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "apiVersion": 4
+      },
+      "itemSwap": {
+       "items": [
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {}
+       ],
+       "prepullBonusStats": {
+        "stats": [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        "pseudoStats": [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        "apiVersion": 4
+       }
+      },
+      "buffs": {
+       "greaterBlessingOfKings": true,
+       "greaterBlessingOfMight": 1
+      },
+      "dpsWarrior": {
+       "options": {
+        "classOptions": {
+         "defaultStance": "WarriorStanceBerserker",
+         "startingRage": 50,
+         "stanceSnapshot": true,
+         "useBattleShout": true,
+         "queueDelay": 250
+        }
+       }
+      },
+      "talentsString": "30303213002-050530045122100231",
+      "profession1": "Engineering",
+      "profession2": "Blacksmithing",
+      "cooldowns": {},
+      "rotation": {
+       "prepullActions": [
+        {
+         "action": {
+          "castSpell": {
+           "spellId": {
+            "spellId": 18499
+           }
+          }
+         },
+         "doAtValue": {
+          "const": {
+           "val": "-4.5s"
+          }
+         }
+        },
+        {
+         "action": {
+          "castSpell": {
+           "spellId": {
+            "spellId": 2687
+           }
+          }
+         },
+         "doAtValue": {
+          "const": {
+           "val": "-3s"
+          }
+         }
+        },
+        {
+         "action": {
+          "castSpell": {
+           "spellId": {
+            "spellId": 11551
+           }
+          }
+         },
+         "doAtValue": {
+          "const": {
+           "val": "-3s"
+          }
+         }
+        },
+        {
+         "action": {
+          "castSpell": {
+           "spellId": {
+            "spellId": 1329555
+           }
+          }
+         },
+         "doAtValue": {
+          "const": {
+           "val": "-1.5s"
+          }
+         }
+        },
+        {
+         "action": {
+          "groupReference": {
+           "groupName": "Pre-pull: Move"
+          }
+         },
+         "doAtValue": {
+          "const": {
+           "val": "-0.9s"
+          }
+         }
+        }
+       ],
+       "priorityList": [
+        {
+         "hide": true,
+         "action": {
+          "groupReference": {
+           "groupName": "Recklessness ON/OFF"
+          }
+         }
+        },
+        {
+         "action": {
+          "groupReference": {
+           "groupName": "Rend Weave ON/OFF"
+          }
+         }
+        },
+        {
+         "action": {
+          "groupReference": {
+           "groupName": "Hamstring Weave ON/OFF"
+          }
+         }
+        },
+        {
+         "action": {
+          "groupReference": {
+           "groupName": "Engineering"
+          }
+         }
+        },
+        {
+         "action": {
+          "groupReference": {
+           "groupName": "CD: Trinkets"
+          }
+         }
+        },
+        {
+         "action": {
+          "condition": {
+           "cmp": {
+            "op": "OpEq",
+            "lhs": {
+             "numberTargets": {}
+            },
+            "rhs": {
+             "const": {
+              "val": "1"
+             }
+            }
+           }
+          },
+          "groupReference": {
+           "groupName": "Sunder Armor"
+          }
+         }
+        },
+        {
+         "hide": true,
+         "action": {
+          "condition": {
+           "cmp": {
+            "op": "OpEq",
+            "lhs": {
+             "numberTargets": {}
+            },
+            "rhs": {
+             "const": {
+              "val": "1"
+             }
+            }
+           }
+          },
+          "groupReference": {
+           "groupName": "Sunder Armor: Refresh"
+          }
+         }
+        },
+        {
+         "action": {
+          "condition": {
+           "and": {
+            "vals": [
+             {
+              "not": {
+               "val": {
+                "variableRef": {
+                 "name": "Offensive Potion: Rage"
+                }
+               }
+              }
+             },
+             {
+              "multipleCdUsages": {
+               "targetSpellId": {
+                "otherId": "OtherActionOffensivePotion"
+               },
+               "offset": {
+                "const": {
+                 "val": "0ms"
+                }
+               },
+               "alignCdEnd": true
+              }
+             }
+            ]
+           }
+          },
+          "castSpell": {
+           "spellId": {
+            "otherId": "OtherActionOffensivePotion"
+           }
+          }
+         }
+        },
+        {
+         "action": {
+          "groupReference": {
+           "groupName": "CD: Racials"
+          }
+         }
+        },
+        {
+         "action": {
+          "condition": {
+           "multipleCdUsages": {
+            "targetSpellId": {
+             "spellId": 12328
+            },
+            "offset": {
+             "const": {
+              "val": "0ms"
+             }
+            },
+            "alignCdEnd": true
+           }
+          },
+          "castSpell": {
+           "spellId": {
+            "spellId": 12328
+           }
+          }
+         }
+        },
+        {
+         "action": {
+          "condition": {
+           "and": {
+            "vals": [
+             {
+              "actionGroupUsed": {
+               "name": "Recklessness ON/OFF"
+              }
+             },
+             {
+              "multipleCdUsages": {
+               "targetSpellId": {
+                "spellId": 1719
+               },
+               "offset": {
+                "const": {
+                 "val": "0ms"
+                }
+               },
+               "alignCdEnd": true
+              }
+             }
+            ]
+           }
+          },
+          "castSpell": {
+           "spellId": {
+            "spellId": 1719
+           }
+          }
+         }
+        },
+        {
+         "action": {
+          "condition": {
+           "and": {
+            "vals": [
+             {
+              "cmp": {
+               "op": "OpGt",
+               "lhs": {
+                "numberTargets": {}
+               },
+               "rhs": {
+                "const": {
+                 "val": "1"
+                }
+               }
+              }
+             }
+            ]
+           }
+          },
+          "castSpell": {
+           "spellId": {
+            "spellId": 12723
+           }
+          }
+         }
+        },
+        {
+         "action": {
+          "condition": {
+           "cmp": {
+            "op": "OpGt",
+            "lhs": {
+             "numberTargets": {}
+            },
+            "rhs": {
+             "const": {
+              "val": "1"
+             }
+            }
+           }
+          },
+          "castSpell": {
+           "spellId": {
+            "spellId": 1680,
+            "tag": 14
+           }
+          }
+         }
+        },
+        {
+         "action": {
+          "groupReference": {
+           "groupName": "Overpower Weaving"
+          }
+         }
+        },
+        {
+         "action": {
+          "condition": {
+           "and": {
+            "vals": [
+             {
+              "spellIsKnown": {
+               "spellId": {
+                "spellId": 1310222
+               }
+              }
+             },
+             {
+              "cmp": {
+               "op": "OpLe",
+               "lhs": {
+                "spellTimeToReady": {
+                 "spellId": {
+                  "spellId": 1310222
+                 }
+                }
+               },
+               "rhs": {
+                "const": {
+                 "val": "0s"
+                }
+               }
+              }
+             },
+             {
+              "cmp": {
+               "op": "OpGe",
+               "lhs": {
+                "currentRage": {}
+               },
+               "rhs": {
+                "const": {
+                 "val": "15"
+                }
+               }
+              }
+             },
+             {
+              "variableRef": {
+               "name": "Battle Stance: Swap Ready"
+              }
+             },
+             {
+              "not": {
+               "val": {
+                "isExecutePhase": {
+                 "threshold": "E20"
+                }
+               }
+              }
+             },
+             {
+              "variableRef": {
+               "name": "Delay Check"
+              }
+             },
+             {
+              "or": {
+               "vals": [
+                {
+                 "targetIsMobType": {
+                  "mobType": "MobTypeDragonkin"
+                 }
+                },
+                {
+                 "targetIsMobType": {
+                  "mobType": "MobTypeGiant"
+                 }
+                }
+               ]
+              }
+             }
+            ]
+           }
+          },
+          "strictSequence": {
+           "actions": [
+            {
+             "castSpell": {
+              "spellId": {
+               "spellId": 2457
+              }
+             }
+            },
+            {
+             "castSpell": {
+              "spellId": {
+               "spellId": 1310222
+              }
+             }
+            }
+           ]
+          }
+         }
+        },
+        {
+         "action": {
+          "condition": {
+           "auraIsActive": {
+            "auraId": {
+             "spellId": 2457
+            }
+           }
+          },
+          "castSpell": {
+           "spellId": {
+            "spellId": 1310222
+           }
+          }
+         }
+        },
+        {
+         "action": {
+          "condition": {
+           "isExecutePhase": {
+            "threshold": "E20"
+           }
+          },
+          "castSpell": {
+           "spellId": {
+            "spellId": 20662
+           }
+          }
+         }
+        },
+        {
+         "action": {
+          "castSpell": {
+           "spellId": {
+            "spellId": 1680,
+            "tag": 14
+           }
+          }
+         }
+        },
+        {
+         "action": {
+          "condition": {
+           "and": {
+            "vals": [
+             {
+              "cmp": {
+               "op": "OpGt",
+               "lhs": {
+                "numberTargets": {}
+               },
+               "rhs": {
+                "const": {
+                 "val": "1"
+                }
+               }
+              }
+             },
+             {
+              "cmp": {
+               "op": "OpGe",
+               "lhs": {
+                "currentRage": {}
+               },
+               "rhs": {
+                "const": {
+                 "val": "25"
+                }
+               }
+              }
+             }
+            ]
+           }
+          },
+          "castSpell": {
+           "spellId": {
+            "spellId": 20569,
+            "tag": 1
+           }
+          }
+         }
+        },
+        {
+         "action": {
+          "castSpell": {
+           "spellId": {
+            "spellId": 23894
+           }
+          }
+         }
+        },
+        {
+         "action": {
+          "condition": {
+           "or": {
+            "vals": [
+             {
+              "and": {
+               "vals": [
+                {
+                 "cmp": {
+                  "op": "OpEq",
+                  "lhs": {
+                   "numberTargets": {}
+                  },
+                  "rhs": {
+                   "const": {
+                    "val": "1"
+                   }
+                  }
+                 }
+                },
+                {
+                 "not": {
+                  "val": {
+                   "isExecutePhase": {
+                    "threshold": "E20"
+                   }
+                  }
+                 }
+                },
+                {
+                 "cmp": {
+                  "op": "OpGe",
+                  "lhs": {
+                   "currentRage": {}
+                  },
+                  "rhs": {
+                   "const": {
+                    "val": "40"
+                   }
+                  }
+                 }
+                }
+               ]
+              }
+             },
+             {
+              "and": {
+               "vals": [
+                {
+                 "variableRef": {
+                  "name": "Delay Check"
+                 }
+                },
+                {
+                 "cmp": {
+                  "op": "OpGt",
+                  "lhs": {
+                   "currentRage": {}
+                  },
+                  "rhs": {
+                   "const": {
+                    "val": "60"
+                   }
+                  }
+                 }
+                }
+               ]
+              }
+             }
+            ]
+           }
+          },
+          "castSpell": {
+           "spellId": {
+            "spellId": 11567,
+            "tag": 1
+           }
+          }
+         }
+        },
+        {
+         "action": {
+          "condition": {
+           "and": {
+            "vals": [
+             {
+              "cmp": {
+               "op": "OpEq",
+               "lhs": {
+                "numberTargets": {}
+               },
+               "rhs": {
+                "const": {
+                 "val": "1"
+                }
+               }
+              }
+             },
+             {
+              "variableRef": {
+               "name": "Rend: Can Cast"
+              }
+             },
+             {
+              "variableRef": {
+               "name": "Battle Stance: Swap Ready"
+              }
+             },
+             {
+              "cmp": {
+               "op": "OpLe",
+               "lhs": {
+                "currentRage": {}
+               },
+               "rhs": {
+                "const": {
+                 "val": "40"
+                }
+               }
+              }
+             }
+            ]
+           }
+          },
+          "strictSequence": {
+           "actions": [
+            {
+             "castSpell": {
+              "spellId": {
+               "spellId": 2457
+              }
+             }
+            },
+            {
+             "castSpell": {
+              "spellId": {
+               "spellId": 11574
+              }
+             }
+            }
+           ]
+          }
+         }
+        },
+        {
+         "action": {
+          "condition": {
+           "variableRef": {
+            "name": "Rend: Can Cast"
+           }
+          },
+          "castSpell": {
+           "spellId": {
+            "spellId": 11574
+           }
+          }
+         }
+        },
+        {
+         "action": {
+          "condition": {
+           "and": {
+            "vals": [
+             {
+              "auraIsActive": {
+               "auraId": {
+                "spellId": 2457
+               }
+              }
+             },
+             {
+              "not": {
+               "val": {
+                "variableRef": {
+                 "name": "Battle Stance: Wanted"
+                }
+               }
+              }
+             }
+            ]
+           }
+          },
+          "castSpell": {
+           "spellId": {
+            "spellId": 2458
+           }
+          }
+         }
+        },
+        {
+         "action": {
+          "condition": {
+           "and": {
+            "vals": [
+             {
+              "actionGroupUsed": {
+               "name": "Hamstring Weave ON/OFF"
+              }
+             },
+             {
+              "auraIsKnown": {
+               "auraId": {
+                "spellId": 10612,
+                "tag": -1
+               }
+              }
+             },
+             {
+              "variableRef": {
+               "name": "Delay Check"
+              }
+             },
+             {
+              "not": {
+               "val": {
+                "isExecutePhase": {
+                 "threshold": "E20"
+                }
+               }
+              }
+             },
+             {
+              "cmp": {
+               "op": "OpLt",
+               "lhs": {
+                "numberTargets": {}
+               },
+               "rhs": {
+                "const": {
+                 "val": "2"
+                }
+               }
+              }
+             }
+            ]
+           }
+          },
+          "castSpell": {
+           "spellId": {
+            "spellId": 7373
+           }
+          }
+         }
+        },
+        {
+         "action": {
+          "condition": {
+           "or": {
+            "vals": [
+             {
+              "not": {
+               "val": {
+                "variableRef": {
+                 "name": "Resource Potion: Rage"
+                }
+               }
+              }
+             },
+             {
+              "cmp": {
+               "op": "OpLe",
+               "lhs": {
+                "currentRage": {}
+               },
+               "rhs": {
+                "const": {
+                 "val": "30"
+                }
+               }
+              }
+             }
+            ]
+           }
+          },
+          "castSpell": {
+           "spellId": {
+            "otherId": "OtherActionResourcePotion"
+           }
+          }
+         }
+        },
+        {
+         "action": {
+          "condition": {
+           "and": {
+            "vals": [
+             {
+              "variableRef": {
+               "name": "Offensive Potion: Rage"
+              }
+             },
+             {
+              "cmp": {
+               "op": "OpLe",
+               "lhs": {
+                "currentRage": {}
+               },
+               "rhs": {
+                "const": {
+                 "val": "30"
+                }
+               }
+              }
+             }
+            ]
+           }
+          },
+          "castSpell": {
+           "spellId": {
+            "otherId": "OtherActionOffensivePotion"
+           }
+          }
+         }
+        },
+        {
+         "action": {
+          "castSpell": {
+           "spellId": {
+            "spellId": 1329555
+           }
+          }
+         }
+        },
+        {
+         "action": {
+          "condition": {
+           "or": {
+            "vals": [
+             {
+              "and": {
+               "vals": [
+                {
+                 "cmp": {
+                  "op": "OpGt",
+                  "lhs": {
+                   "remainingTime": {}
+                  },
+                  "rhs": {
+                   "spellFullCooldown": {
+                    "spellId": {
+                     "spellId": 2687
+                    }
+                   }
+                  }
+                 }
+                },
+                {
+                 "cmp": {
+                  "op": "OpLt",
+                  "lhs": {
+                   "currentRage": {}
+                  },
+                  "rhs": {
+                   "const": {
+                    "val": "90"
+                   }
+                  }
+                 }
+                }
+               ]
+              }
+             },
+             {
+              "cmp": {
+               "op": "OpLt",
+               "lhs": {
+                "remainingTime": {}
+               },
+               "rhs": {
+                "const": {
+                 "val": "2s"
+                }
+               }
+              }
+             },
+             {
+              "and": {
+               "vals": [
+                {
+                 "isExecutePhase": {
+                  "threshold": "E20"
+                 }
+                },
+                {
+                 "cmp": {
+                  "op": "OpGe",
+                  "lhs": {
+                   "math": {
+                    "op": "OpAdd",
+                    "lhs": {
+                     "currentRage": {}
+                    },
+                    "rhs": {
+                     "const": {
+                      "val": "10"
+                     }
+                    }
+                   }
+                  },
+                  "rhs": {
+                   "spellCurrentCost": {
+                    "spellId": {
+                     "spellId": 20662
+                    }
+                   }
+                  }
+                 }
+                },
+                {
+                 "not": {
+                  "val": {
+                   "spellCanCast": {
+                    "spellId": {
+                     "spellId": 20662
+                    }
+                   }
+                  }
+                 }
+                },
+                {
+                 "cmp": {
+                  "op": "OpGt",
+                  "lhs": {
+                   "autoTimeToNext": {
+                    "autoType": "MeleeAuto"
+                   }
+                  },
+                  "rhs": {
+                   "const": {
+                    "val": "0.5s"
+                   }
+                  }
+                 }
+                },
+                {
+                 "auraIsActive": {
+                  "auraId": {
+                   "spellId": 2458
+                  },
+                  "includeReactionTime": true
+                 }
+                }
+               ]
+              }
+             }
+            ]
+           }
+          },
+          "castSpell": {
+           "spellId": {
+            "spellId": 2687
+           }
+          }
+         }
+        },
+        {
+         "action": {
+          "condition": {
+           "and": {
+            "vals": [
+             {
+              "variableRef": {
+               "name": "Delay Check"
+              }
+             },
+             {
+              "talentIsKnown": {
+               "talentId": {
+                "spellId": 20500,
+                "rank": 1
+               }
+              }
+             }
+            ]
+           }
+          },
+          "castSpell": {
+           "spellId": {
+            "spellId": 18499
+           }
+          }
+         }
+        },
+        {
+         "action": {
+          "condition": {
+           "and": {
+            "vals": [
+             {
+              "variableRef": {
+               "name": "Delay Check"
+              }
+             },
+             {
+              "variableRef": {
+               "name": "Battle Shout: No Raid Buff"
+              }
+             },
+             {
+              "cmp": {
+               "op": "OpLe",
+               "lhs": {
+                "auraRemainingTime": {
+                 "auraId": {
+                  "spellId": 11551
+                 }
+                }
+               },
+               "rhs": {
+                "const": {
+                 "val": "10s"
+                }
+               }
+              }
+             }
+            ]
+           }
+          },
+          "castSpell": {
+           "spellId": {
+            "spellId": 11551
+           }
+          }
+         }
+        },
+        {
+         "hide": true,
+         "action": {
+          "condition": {
+           "not": {
+            "val": {
+             "auraIsActive": {
+              "auraId": {
+               "spellId": 2458
+              }
+             }
+            }
+           }
+          },
+          "castSpell": {
+           "spellId": {
+            "spellId": 2458
+           }
+          }
+         }
+        },
+        {
+         "hide": true,
+         "action": {
+          "condition": {
+           "const": {
+            "val": "false"
+           }
+          },
+          "castSpell": {
+           "spellId": {
+            "spellId": 1719
+           }
+          }
+         }
+        },
+        {
+         "hide": true,
+         "action": {
+          "condition": {
+           "const": {
+            "val": "false"
+           }
+          },
+          "castSpell": {
+           "spellId": {
+            "spellId": 20230
+           }
+          }
+         }
+        },
+        {
+         "hide": true,
+         "action": {
+          "condition": {
+           "const": {
+            "val": "false"
+           }
+          },
+          "castSpell": {
+           "spellId": {
+            "spellId": 871
+           }
+          }
+         }
+        }
+       ],
+       "type": "TypeSimple",
+       "simple": {
+        "specRotationJson": "{\"spec\":\"DpsWarriorSpecFury\",\"useOverpower\":true,\"sunderArmor\":\"WarriorSunderHelp\",\"useRend\":true,\"useStanceDance\":true,\"useHamstring\":true}",
+        "cooldowns": {}
+       },
+       "groups": [
+        {
+         "name": "Pre-pull: Move",
+         "actions": [
+          {
+           "action": {
+            "condition": {
+             "auraIsActive": {
+              "auraId": {
+               "spellId": 2457
+              }
+             }
+            },
+            "castSpell": {
+             "spellId": {
+              "spellId": 11578,
+              "rank": 3
+             }
+            }
+           }
+          },
+          {
+           "action": {
+            "condition": {
+             "auraIsActive": {
+              "auraId": {
+               "spellId": 2458
+              }
+             }
+            },
+            "castSpell": {
+             "spellId": {
+              "spellId": 20617,
+              "rank": 3
+             }
+            }
+           }
+          }
+         ]
+        },
+        {
+         "name": "Recklessness ON/OFF",
+         "actions": [
+          {
+           "action": {}
+          }
+         ]
+        },
+        {
+         "name": "Rend Weave ON/OFF",
+         "actions": [
+          {
+           "action": {}
+          }
+         ]
+        },
+        {
+         "name": "Hamstring Weave ON/OFF",
+         "actions": [
+          {
+           "action": {}
+          }
+         ]
+        },
+        {
+         "name": "Engineering",
+         "actions": [
+          {
+           "action": {
+            "castSpell": {
+             "spellId": {
+              "itemId": 10646
+             }
+            }
+           }
+          },
+          {
+           "action": {
+            "castSpell": {
+             "spellId": {
+              "itemId": 11566
+             }
+            }
+           }
+          },
+          {
+           "action": {
+            "castSpell": {
+             "spellId": {
+              "itemId": 260814
+             }
+            }
+           }
+          },
+          {
+           "action": {
+            "castSpell": {
+             "spellId": {
+              "itemId": 18588
+             }
+            }
+           }
+          }
+         ]
+        },
+        {
+         "name": "CD: Racials",
+         "actions": [
+          {
+           "action": {
+            "condition": {
+             "multipleCdUsages": {
+              "targetSpellId": {
+               "spellId": 20572
+              },
+              "offset": {
+               "const": {
+                "val": "0ms"
+               }
+              },
+              "alignCdEnd": true
+             }
+            },
+            "castSpell": {
+             "spellId": {
+              "spellId": 20572
+             }
+            }
+           }
+          },
+          {
+           "action": {
+            "condition": {
+             "multipleCdUsages": {
+              "targetSpellId": {
+               "spellId": 20554
+              },
+              "offset": {
+               "const": {
+                "val": "0ms"
+               }
+              },
+              "alignCdEnd": true
+             }
+            },
+            "castSpell": {
+             "spellId": {
+              "spellId": 20554
+             }
+            }
+           }
+          },
+          {
+           "action": {
+            "condition": {
+             "multipleCdUsages": {
+              "targetSpellId": {
+               "spellId": 1259813
+              },
+              "offset": {
+               "const": {
+                "val": "0ms"
+               }
+              },
+              "alignCdEnd": true
+             }
+            },
+            "castSpell": {
+             "spellId": {
+              "spellId": 1259813
+             }
+            }
+           }
+          },
+          {
+           "action": {
+            "condition": {
+             "and": {
+              "vals": [
+               {
+                "not": {
+                 "val": {
+                  "actionGroupUsed": {
+                   "name": "Recklessness ON/OFF"
+                  }
+                 }
+                }
+               },
+               {
+                "multipleCdUsages": {
+                 "targetSpellId": {
+                  "spellId": 1259799
+                 },
+                 "offset": {
+                  "const": {
+                   "val": "0ms"
+                  }
+                 },
+                 "alignCdEnd": true
+                }
+               }
+              ]
+             }
+            },
+            "castSpell": {
+             "spellId": {
+              "spellId": 1259799
+             }
+            }
+           }
+          },
+          {
+           "action": {
+            "condition": {
+             "and": {
+              "vals": [
+               {
+                "actionGroupUsed": {
+                 "name": "Recklessness ON/OFF"
+                }
+               },
+               {
+                "auraIsInactive": {
+                 "auraId": {
+                  "spellId": 1719
+                 }
+                }
+               },
+               {
+                "cmp": {
+                 "op": "OpGt",
+                 "lhs": {
+                  "remainingTime": {}
+                 },
+                 "rhs": {
+                  "const": {
+                   "val": "15s"
+                  }
+                 }
+                }
+               },
+               {
+                "or": {
+                 "vals": [
+                  {
+                   "cmp": {
+                    "op": "OpGt",
+                    "lhs": {
+                     "remainingTime": {}
+                    },
+                    "rhs": {
+                     "const": {
+                      "val": "195s"
+                     }
+                    }
+                   }
+                  },
+                  {
+                   "cmp": {
+                    "op": "OpLe",
+                    "lhs": {
+                     "remainingTime": {}
+                    },
+                    "rhs": {
+                     "const": {
+                      "val": "30s"
+                     }
+                    }
+                   }
+                  }
+                 ]
+                }
+               }
+              ]
+             }
+            },
+            "castSpell": {
+             "spellId": {
+              "spellId": 1259799
+             }
+            }
+           }
+          }
+         ]
+        },
+        {
+         "name": "Sunder Armor",
+         "actions": [
+          {
+           "action": {
+            "condition": {
+             "not": {
+              "val": {
+               "or": {
+                "vals": [
+                 {
+                  "cmp": {
+                   "op": "OpGe",
+                   "lhs": {
+                    "auraNumStacks": {
+                     "auraId": {
+                      "spellId": 11597
+                     },
+                     "sourceUnit": {
+                      "type": "CurrentTarget"
+                     },
+                     "includeReactionTime": true
+                    }
+                   },
+                   "rhs": {
+                    "const": {
+                     "val": "5"
+                    }
+                   }
+                  }
+                 },
+                 {
+                  "auraIsActive": {
+                   "auraId": {
+                    "spellId": 11198,
+                    "tag": -1
+                   },
+                   "sourceUnit": {
+                    "type": "CurrentTarget"
+                   }
+                  }
+                 },
+                 {
+                  "auraIsActive": {
+                   "auraId": {
+                    "spellId": 11198
+                   },
+                   "sourceUnit": {
+                    "type": "CurrentTarget"
+                   }
+                  }
+                 }
+                ]
+               }
+              }
+             }
+            },
+            "castSpell": {
+             "spellId": {
+              "spellId": 11597
+             }
+            }
+           }
+          }
+         ]
+        },
+        {
+         "name": "Sunder Armor: Refresh",
+         "actions": [
+          {
+           "action": {
+            "condition": {
+             "not": {
+              "val": {
+               "or": {
+                "vals": [
+                 {
+                  "not": {
+                   "val": {
+                    "and": {
+                     "vals": [
+                      {
+                       "variableRef": {
+                        "name": "Delay Check"
+                       }
+                      },
+                      {
+                       "cmp": {
+                        "op": "OpLe",
+                        "lhs": {
+                         "auraRemainingTime": {
+                          "auraId": {
+                           "spellId": 11597
+                          },
+                          "sourceUnit": {
+                           "type": "CurrentTarget"
+                          }
+                         }
+                        },
+                        "rhs": {
+                         "const": {
+                          "val": "10s"
+                         }
+                        }
+                       }
+                      }
+                     ]
+                    }
+                   }
+                  }
+                 },
+                 {
+                  "auraIsActive": {
+                   "auraId": {
+                    "spellId": 11198,
+                    "tag": -1
+                   },
+                   "sourceUnit": {
+                    "type": "CurrentTarget"
+                   }
+                  }
+                 },
+                 {
+                  "auraIsActive": {
+                   "auraId": {
+                    "spellId": 11198
+                   },
+                   "sourceUnit": {
+                    "type": "CurrentTarget"
+                   }
+                  }
+                 }
+                ]
+               }
+              }
+             }
+            },
+            "castSpell": {
+             "spellId": {
+              "spellId": 11597
+             }
+            }
+           }
+          }
+         ]
+        },
+        {
+         "name": "CD: Trinkets",
+         "actions": [
+          {
+           "action": {
+            "castAllStatBuffCooldowns": {
+             "statType2": 14,
+             "statType3": 19
+            }
+           }
+          },
+          {
+           "action": {
+            "castAllStatBuffCooldowns": {
+             "statType1": 18,
+             "statType2": 20,
+             "statType3": -1
+            }
+           }
+          },
+          {
+           "action": {
+            "castSpell": {
+             "spellId": {
+              "itemId": 21670
+             }
+            }
+           }
+          },
+          {
+           "action": {
+            "castSpell": {
+             "spellId": {
+              "itemId": 23041
+             }
+            }
+           }
+          },
+          {
+           "action": {
+            "castSpell": {
+             "spellId": {
+              "itemId": 22954
+             }
+            }
+           }
+          },
+          {
+           "action": {
+            "castSpell": {
+             "spellId": {
+              "spellId": 29602
+             }
+            }
+           }
+          },
+          {
+           "action": {
+            "castSpell": {
+             "spellId": {
+              "itemId": 21891
+             }
+            }
+           }
+          },
+          {
+           "action": {
+            "castSpell": {
+             "spellId": {
+              "itemId": 274759
+             }
+            }
+           }
+          },
+          {
+           "action": {
+            "condition": {
+             "and": {
+              "vals": [
+               {
+                "not": {
+                 "val": {
+                  "actionGroupUsed": {
+                   "name": "Recklessness ON/OFF"
+                  }
+                 }
+                }
+               },
+               {
+                "or": {
+                 "vals": [
+                  {
+                   "cmp": {
+                    "op": "OpLe",
+                    "lhs": {
+                     "remainingTime": {}
+                    },
+                    "rhs": {
+                     "const": {
+                      "val": "20s"
+                     }
+                    }
+                   }
+                  },
+                  {
+                   "cmp": {
+                    "op": "OpGt",
+                    "lhs": {
+                     "remainingTime": {}
+                    },
+                    "rhs": {
+                     "const": {
+                      "val": "310s"
+                     }
+                    }
+                   }
+                  }
+                 ]
+                }
+               }
+              ]
+             }
+            },
+            "castSpell": {
+             "spellId": {
+              "itemId": 13965
+             }
+            }
+           }
+          },
+          {
+           "action": {
+            "condition": {
+             "and": {
+              "vals": [
+               {
+                "actionGroupUsed": {
+                 "name": "Recklessness ON/OFF"
+                }
+               },
+               {
+                "auraIsInactive": {
+                 "auraId": {
+                  "spellId": 1719
+                 }
+                }
+               },
+               {
+                "cmp": {
+                 "op": "OpGt",
+                 "lhs": {
+                  "remainingTime": {}
+                 },
+                 "rhs": {
+                  "const": {
+                   "val": "15s"
+                  }
+                 }
+                }
+               },
+               {
+                "or": {
+                 "vals": [
+                  {
+                   "cmp": {
+                    "op": "OpGt",
+                    "lhs": {
+                     "remainingTime": {}
+                    },
+                    "rhs": {
+                     "const": {
+                      "val": "320s"
+                     }
+                    }
+                   }
+                  },
+                  {
+                   "cmp": {
+                    "op": "OpLe",
+                    "lhs": {
+                     "remainingTime": {}
+                    },
+                    "rhs": {
+                     "const": {
+                      "val": "35s"
+                     }
+                    }
+                   }
+                  }
+                 ]
+                }
+               }
+              ]
+             }
+            },
+            "castSpell": {
+             "spellId": {
+              "itemId": 13965
+             }
+            }
+           }
+          },
+          {
+           "action": {
+            "condition": {
+             "multipleCdUsages": {
+              "targetSpellId": {
+               "itemId": 10725
+              },
+              "offset": {
+               "const": {
+                "val": "0ms"
+               }
+              },
+              "alignCdEnd": true
+             }
+            },
+            "castSpell": {
+             "spellId": {
+              "itemId": 10725
+             }
+            }
+           }
+          }
+         ]
+        },
+        {
+         "name": "Overpower Weaving",
+         "actions": [
+          {
+           "action": {
+            "condition": {
+             "and": {
+              "vals": [
+               {
+                "variableRef": {
+                 "name": "Overpower: Can Cast"
+                }
+               },
+               {
+                "cmp": {
+                 "op": "OpGt",
+                 "lhs": {
+                  "auraRemainingTime": {
+                   "auraId": {
+                    "spellId": 1282733
+                   }
+                  }
+                 },
+                 "rhs": {
+                  "gcdTimeToReady": {}
+                 }
+                }
+               },
+               {
+                "variableRef": {
+                 "name": "Battle Stance: Swap Ready"
+                }
+               },
+               {
+                "cmp": {
+                 "op": "OpLe",
+                 "lhs": {
+                  "currentRage": {}
+                 },
+                 "rhs": {
+                  "const": {
+                   "val": "40"
+                  }
+                 }
+                }
+               },
+               {
+                "cmp": {
+                 "op": "OpLe",
+                 "lhs": {
+                  "spellTimeToReady": {
+                   "spellId": {
+                    "spellId": 11585
+                   }
+                  }
+                 },
+                 "rhs": {
+                  "const": {
+                   "val": "0s"
+                  }
+                 }
+                }
+               }
+              ]
+             }
+            },
+            "strictSequence": {
+             "actions": [
+              {
+               "castSpell": {
+                "spellId": {
+                 "spellId": 2457
+                }
+               }
+              },
+              {
+               "castSpell": {
+                "spellId": {
+                 "spellId": 11585
+                }
+               }
+              }
+             ]
+            }
+           }
+          },
+          {
+           "action": {
+            "condition": {
+             "variableRef": {
+              "name": "Overpower: Can Cast"
+             }
+            },
+            "castSpell": {
+             "spellId": {
+              "spellId": 11585
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "valueVariables": [
+        {
+         "name": "Battle Shout: No Raid Buff",
+         "value": {
+          "not": {
+           "val": {
+            "or": {
+             "vals": [
+              {
+               "auraIsKnown": {
+                "auraId": {
+                 "spellId": 11551,
+                 "tag": -1
+                }
+               }
+              },
+              {
+               "auraIsKnown": {
+                "auraId": {
+                 "spellId": 25289,
+                 "tag": -1
+                }
+               }
+              }
+             ]
+            }
+           }
+          }
+         }
+        },
+        {
+         "name": "Delay Check",
+         "value": {
+          "and": {
+           "vals": [
+            {
+             "cmp": {
+              "op": "OpGe",
+              "lhs": {
+               "spellTimeToReady": {
+                "spellId": {
+                 "spellId": 23894
+                }
+               }
+              },
+              "rhs": {
+               "spellGcdHastedDuration": {
+                "spellId": {
+                 "spellId": 23894
+                }
+               }
+              }
+             }
+            },
+            {
+             "cmp": {
+              "op": "OpGe",
+              "lhs": {
+               "spellTimeToReady": {
+                "spellId": {
+                 "spellId": 1680,
+                 "tag": 14
+                }
+               }
+              },
+              "rhs": {
+               "spellGcdHastedDuration": {
+                "spellId": {
+                 "spellId": 1680,
+                 "tag": 14
+                }
+               }
+              }
+             }
+            }
+           ]
+          }
+         }
+        },
+        {
+         "name": "Overpower: Can Cast",
+         "value": {
+          "and": {
+           "vals": [
+            {
+             "actionGroupUsed": {
+              "name": "Overpower Weaving"
+             }
+            },
+            {
+             "auraIsActive": {
+              "auraId": {
+               "spellId": 1282733
+              },
+              "includeReactionTime": true
+             }
+            },
+            {
+             "cmp": {
+              "op": "OpGe",
+              "lhs": {
+               "currentRage": {}
+              },
+              "rhs": {
+               "const": {
+                "val": "5"
+               }
+              }
+             }
+            },
+            {
+             "spellIsReady": {
+              "spellId": {
+               "spellId": 11585
+              }
+             }
+            }
+           ]
+          }
+         }
+        },
+        {
+         "name": "Rend: Can Cast",
+         "value": {
+          "and": {
+           "vals": [
+            {
+             "actionGroupUsed": {
+              "name": "Rend Weave ON/OFF"
+             }
+            },
+            {
+             "not": {
+              "val": {
+               "isExecutePhase": {
+                "threshold": "E20"
+               }
+              }
+             }
+            },
+            {
+             "not": {
+              "val": {
+               "dotIsActive": {
+                "spellId": {
+                 "spellId": 11574
+                }
+               }
+              }
+             }
+            },
+            {
+             "cmp": {
+              "op": "OpGe",
+              "lhs": {
+               "currentRage": {}
+              },
+              "rhs": {
+               "const": {
+                "val": "10"
+               }
+              }
+             }
+            }
+           ]
+          }
+         }
+        },
+        {
+         "name": "Battle Stance: Swap Ready",
+         "value": {
+          "cmp": {
+           "op": "OpLe",
+           "lhs": {
+            "spellTimeToReady": {
+             "spellId": {
+              "spellId": 2457
+             }
+            }
+           },
+           "rhs": {
+            "const": {
+             "val": "0s"
+            }
+           }
+          }
+         }
+        },
+        {
+         "name": "Battle Stance: Wanted",
+         "value": {
+          "or": {
+           "vals": [
+            {
+             "variableRef": {
+              "name": "Overpower: Can Cast"
+             }
+            },
+            {
+             "variableRef": {
+              "name": "Rend: Can Cast"
+             }
+            }
+           ]
+          }
+         }
+        },
+        {
+         "name": "Resource Potion: Rage",
+         "value": {
+          "or": {
+           "vals": [
+            {
+             "selectedPotion": {
+              "potionId": {
+               "itemId": 5631
+              },
+              "slot": "OtherActionResourcePotion"
+             }
+            },
+            {
+             "selectedPotion": {
+              "potionId": {
+               "itemId": 5633
+              },
+              "slot": "OtherActionResourcePotion"
+             }
+            },
+            {
+             "selectedPotion": {
+              "potionId": {
+               "itemId": 13442
+              },
+              "slot": "OtherActionResourcePotion"
+             }
+            }
+           ]
+          }
+         }
+        },
+        {
+         "name": "Offensive Potion: Rage",
+         "value": {
+          "or": {
+           "vals": [
+            {
+             "selectedPotion": {
+              "potionId": {
+               "itemId": 5631
+              },
+              "slot": "OtherActionOffensivePotion"
+             }
+            },
+            {
+             "selectedPotion": {
+              "potionId": {
+               "itemId": 5633
+              },
+              "slot": "OtherActionOffensivePotion"
+             }
+            },
+            {
+             "selectedPotion": {
+              "potionId": {
+               "itemId": 13442
+              },
+              "slot": "OtherActionOffensivePotion"
+             }
+            }
+           ]
+          }
+         }
+        }
+       ]
+      },
+      "reactionTimeMs": 150,
+      "distanceFromTarget": 25,
+      "healingModel": {},
+      "database": {
+       "items": [
+        {
+         "id": 12640,
+         "name": "Lionheart Helm",
+         "type": "ItemTypeHead",
+         "armorType": "ArmorTypePlate",
+         "scalingOptions": {
+          "0": {
+           "randPropPoints": 45,
+           "stats": {
+            "0": 18,
+            "17": 20,
+            "18": 28,
+            "27": 565
+           },
+           "ilvl": 61
+          }
+         }
+        },
+        {
+         "id": 15411,
+         "name": "Mark of Fordring",
+         "type": "ItemTypeNeck",
+         "scalingOptions": {
+          "0": {
+           "randPropPoints": 20,
+           "stats": {
+            "14": 26,
+            "15": 26,
+            "18": 14
+           },
+           "ilvl": 63
+          }
+         }
+        },
+        {
+         "id": 22241,
+         "name": "Dark Warder's Pauldrons",
+         "type": "ItemTypeShoulder",
+         "armorType": "ArmorTypeLeather",
+         "scalingOptions": {
+          "0": {
+           "randPropPoints": 24,
+           "stats": {
+            "0": 11,
+            "1": 17,
+            "2": 7,
+            "27": 122
+           },
+           "ilvl": 57
+          }
+         }
+        },
+        {
+         "id": 272414,
+         "name": "Howler's Furs",
+         "type": "ItemTypeBack",
+         "armorType": "ArmorTypeCloth",
+         "scalingOptions": {
+          "0": {
+           "randPropPoints": 21,
+           "stats": {
+            "2": 8,
+            "14": 28,
+            "15": 28,
+            "17": 10,
+            "27": 46
+           },
+           "ilvl": 65
+          }
+         }
+        },
+        {
+         "id": 252484,
+         "name": "Timbermaw Tunic",
+         "type": "ItemTypeChest",
+         "armorType": "ArmorTypeLeather",
+         "scalingOptions": {
+          "0": {
+           "randPropPoints": 45,
+           "stats": {
+            "0": 33,
+            "1": 18,
+            "18": 14,
+            "27": 187
+           },
+           "ilvl": 61
+          }
+         }
+        },
+        {
+         "id": 12936,
+         "name": "Battleborn Armbraces",
+         "type": "ItemTypeWrist",
+         "armorType": "ArmorTypePlate",
+         "scalingOptions": {
+          "0": {
+           "randPropPoints": 20,
+           "stats": {
+            "13": 7,
+            "17": 10,
+            "18": 14,
+            "27": 287
+           },
+           "ilvl": 63
+          }
+         }
+        },
+        {
+         "id": 15063,
+         "name": "Devilsaur Gauntlets",
+         "type": "ItemTypeHands",
+         "armorType": "ArmorTypeLeather",
+         "setName": "Devilsaur Armor",
+         "setId": 143,
+         "scalingOptions": {
+          "0": {
+           "randPropPoints": 25,
+           "stats": {
+            "2": 9,
+            "14": 28,
+            "15": 28,
+            "18": 14,
+            "27": 103
+           },
+           "ilvl": 58
+          }
+         }
+        },
+        {
+         "id": 272403,
+         "name": "Valiant's Waistguard",
+         "type": "ItemTypeWaist",
+         "armorType": "ArmorTypePlate",
+         "scalingOptions": {
+          "0": {
+           "randPropPoints": 33,
+           "stats": {
+            "0": 14,
+            "1": 24,
+            "2": 11,
+            "27": 385
+           },
+           "ilvl": 60
+          }
+         },
+         "classAllowlist": [
+          "ClassWarrior"
+         ]
+        },
+        {
+         "id": 15062,
+         "name": "Devilsaur Leggings",
+         "type": "ItemTypeLegs",
+         "armorType": "ArmorTypeLeather",
+         "setName": "Devilsaur Armor",
+         "setId": 143,
+         "scalingOptions": {
+          "0": {
+           "randPropPoints": 34,
+           "stats": {
+            "2": 12,
+            "14": 46,
+            "15": 46,
+            "18": 14,
+            "27": 148
+           },
+           "ilvl": 60
+          }
+         }
+        },
+        {
+         "id": 287033,
+         "name": "Furbolg Berserker's Boots",
+         "type": "ItemTypeFeet",
+         "armorType": "ArmorTypePlate",
+         "scalingOptions": {
+          "0": {
+           "randPropPoints": 25,
+           "stats": {
+            "0": 18,
+            "13": 9,
+            "21": 10,
+            "27": 417
+           },
+           "ilvl": 58
+          }
+         }
+        },
+        {
+         "id": 272408,
+         "name": "Cutthroat's Signet",
+         "type": "ItemTypeFinger",
+         "scalingOptions": {
+          "0": {
+           "randPropPoints": 21,
+           "stats": {
+            "1": 14,
+            "2": 8,
+            "17": 10
+           },
+           "ilvl": 65
+          }
+         },
+         "unique": true
+        },
+        {
+         "id": 19325,
+         "name": "Don Julio's Band",
+         "type": "ItemTypeFinger",
+         "scalingOptions": {
+          "0": {
+           "randPropPoints": 25,
+           "stats": {
+            "2": 10,
+            "14": 14,
+            "15": 14,
+            "17": 10,
+            "18": 14
+           },
+           "ilvl": 60
+          }
+         },
+         "limitCategory": 722
+        },
+        {
+         "id": 22321,
+         "name": "Heart of Wyrmthalak",
+         "type": "ItemTypeTrinket",
+         "scalingOptions": {
+          "0": {
+           "randPropPoints": 26,
+           "stats": {
+            "33": 13
+           },
+           "ilvl": 61
+          }
+         },
+         "itemEffects": [
+          {
+           "buffId": 27655,
+           "proc": {},
+           "buffName": "Flame Lash (27656)"
+          }
+         ],
+         "unique": true
+        },
+        {
+         "id": 13965,
+         "name": "Blackhand's Breadth",
+         "type": "ItemTypeTrinket",
+         "scalingOptions": {
+          "0": {
+           "randPropPoints": 27,
+           "ilvl": 63
+          }
+         },
+         "itemEffects": [
+          {
+           "buffId": 1318944,
+           "effectDurationMs": 20000,
+           "onUse": {
+            "cooldownMs": 300000,
+            "categoryCooldownMs": 20000,
+            "categoryId": 1141
+           },
+           "buffName": "Blackhand's Breadth (1318944)"
+          },
+          {
+           "buffId": 1318945,
+           "buffName": "Blackhand's Breadth (1318945)"
+          }
+         ],
+         "unique": true,
+         "pseudoStats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ]
+        },
+        {
+         "id": 22384,
+         "name": "Persuader",
+         "type": "ItemTypeWeapon",
+         "weaponType": "WeaponTypeMace",
+         "handType": "HandTypeOneHand",
+         "weaponSpeed": 2.8,
+         "scalingOptions": {
+          "0": {
+           "randPropPoints": 19,
+           "weaponDamageMin": 89,
+           "weaponDamageMax": 167,
+           "stats": {
+            "17": 10,
+            "18": 14
+           },
+           "ilvl": 63,
+           "unroundedDps": 45.77610778808594
+          }
+         },
+         "unique": true
+        },
+        {
+         "id": 871,
+         "name": "Flurry Axe",
+         "type": "ItemTypeWeapon",
+         "weaponType": "WeaponTypeAxe",
+         "handType": "HandTypeOneHand",
+         "weaponSpeed": 1.5,
+         "scalingOptions": {
+          "0": {
+           "randPropPoints": 15,
+           "weaponDamageMin": 37,
+           "weaponDamageMax": 69,
+           "ilvl": 47,
+           "unroundedDps": 35.27857971191406
+          }
+         },
+         "itemEffects": [
+          {
+           "buffId": 18797,
+           "proc": {
+            "ppm": 1.75
+           },
+           "buffName": "Flurry Axe (18797)"
+          }
+         ]
+        },
+        {
+         "id": 19107,
+         "name": "Bloodseeker",
+         "type": "ItemTypeRanged",
+         "rangedWeaponType": "RangedWeaponTypeCrossbow",
+         "weaponSpeed": 3.3,
+         "scalingOptions": {
+          "0": {
+           "randPropPoints": 11,
+           "weaponDamageMin": 85,
+           "weaponDamageMax": 128,
+           "stats": {
+            "0": 8,
+            "1": 7
+           },
+           "ilvl": 63,
+           "unroundedDps": 32.36709976196289
+          }
+         }
+        }
+       ],
+       "enchants": [
+        {
+         "effectId": 2543,
+         "name": "Arcanum of Rapidity",
+         "type": "ItemTypeHead",
+         "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "extraTypes": [
+          "ItemTypeLegs"
+         ],
+         "pseudoStats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ]
+        },
+        {
+         "effectId": 856,
+         "name": "Enchant Necklace - Strength",
+         "type": "ItemTypeNeck",
+         "stats": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ]
+        },
+        {
+         "effectId": 7667,
+         "name": "Enchant Cloak - Agility",
+         "type": "ItemTypeBack",
+         "stats": [
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ]
+        },
+        {
+         "effectId": 1891,
+         "name": "Enchant Chest - Greater Stats",
+         "type": "ItemTypeChest",
+         "stats": [
+          4,
+          4,
+          4,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ]
+        },
+        {
+         "effectId": 1885,
+         "name": "Enchant Bracer - Superior Strength",
+         "type": "ItemTypeWrist",
+         "stats": [
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ]
+        },
+        {
+         "effectId": 8207,
+         "name": "Enchant Gloves - Greater Strength",
+         "type": "ItemTypeHands",
+         "stats": [
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ]
+        },
+        {
+         "effectId": 1887,
+         "name": "Enchant Boots - Greater Agility",
+         "type": "ItemTypeFeet",
+         "stats": [
+          0,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ]
+        },
+        {
+         "effectId": 1900,
+         "name": "Enchant Weapon - Crusader",
+         "type": "ItemTypeWeapon",
+         "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "enchantEffects": [
+          {
+           "buffId": 20007,
+           "effectDurationMs": 15000,
+           "scalingOptions": {
+            "0": {
+             "stats": {
+              "0": 100
+             }
+            }
+           },
+           "proc": {
+            "ppm": 1
+           },
+           "buffName": "Holy Strength (20007)"
+          }
+         ],
+         "procKind": "EnchantProcKindCombat"
+        }
+       ],
+       "consumables": [
+        {
+         "id": 5631,
+         "type": "ConsumableTypePotion",
+         "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "name": "Rage Potion",
+         "categoryId": 4,
+         "effectIds": [
+          684732
+         ],
+         "itemEffects": [
+          {
+           "buffId": 6612,
+           "onUse": {
+            "categoryCooldownMs": 120000,
+            "categoryId": 4
+           }
+          }
+         ],
+         "classAllowlist": [
+          "ClassWarrior",
+          "ClassDruid"
+         ],
+         "lvl": 4,
+         "potionClasses": [
+          "PotionClassResource"
+         ]
+        },
+        {
+         "id": 5633,
+         "type": "ConsumableTypePotion",
+         "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "name": "Great Rage Potion",
+         "categoryId": 4,
+         "effectIds": [
+          684733
+         ],
+         "itemEffects": [
+          {
+           "buffId": 6613,
+           "onUse": {
+            "categoryCooldownMs": 120000,
+            "categoryId": 4
+           }
+          }
+         ],
+         "classAllowlist": [
+          "ClassWarrior",
+          "ClassDruid"
+         ],
+         "lvl": 25,
+         "potionClasses": [
+          "PotionClassResource"
+         ]
+        },
+        {
+         "id": 6048,
+         "type": "ConsumableTypePotion",
+         "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "name": "Shadow Protection Potion",
+         "categoryId": 4,
+         "itemEffects": [
+          {
+           "buffId": 7242,
+           "onUse": {
+            "categoryCooldownMs": 120000,
+            "categoryId": 4
+           }
+          }
+         ],
+         "lvl": 17,
+         "potionClasses": [
+          "PotionClassDefensive"
+         ]
+        },
+        {
+         "id": 6049,
+         "type": "ConsumableTypePotion",
+         "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "name": "Fire Protection Potion",
+         "categoryId": 4,
+         "itemEffects": [
+          {
+           "buffId": 7233,
+           "onUse": {
+            "categoryCooldownMs": 120000,
+            "categoryId": 4
+           }
+          }
+         ],
+         "lvl": 23,
+         "potionClasses": [
+          "PotionClassDefensive"
+         ]
+        },
+        {
+         "id": 6050,
+         "type": "ConsumableTypePotion",
+         "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "name": "Frost Protection Potion",
+         "categoryId": 4,
+         "itemEffects": [
+          {
+           "buffId": 7239,
+           "onUse": {
+            "categoryCooldownMs": 120000,
+            "categoryId": 4
+           }
+          }
+         ],
+         "lvl": 28,
+         "potionClasses": [
+          "PotionClassDefensive"
+         ]
+        },
+        {
+         "id": 6051,
+         "type": "ConsumableTypePotion",
+         "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "name": "Holy Protection Potion",
+         "categoryId": 4,
+         "itemEffects": [
+          {
+           "buffId": 7245,
+           "onUse": {
+            "categoryCooldownMs": 120000,
+            "categoryId": 4
+           }
+          }
+         ],
+         "lvl": 10,
+         "potionClasses": [
+          "PotionClassDefensive"
+         ]
+        },
+        {
+         "id": 6052,
+         "type": "ConsumableTypePotion",
+         "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "name": "Nature Protection Potion",
+         "categoryId": 4,
+         "itemEffects": [
+          {
+           "buffId": 7254,
+           "onUse": {
+            "categoryCooldownMs": 120000,
+            "categoryId": 4
+           }
+          }
+         ],
+         "lvl": 28,
+         "potionClasses": [
+          "PotionClassDefensive"
+         ]
+        },
+        {
+         "id": 9224,
+         "type": "ConsumableTypePotion",
+         "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "name": "Potion of Demon Slaying",
+         "categoryId": 4,
+         "itemEffects": [
+          {
+           "buffId": 11406,
+           "onUse": {
+            "cooldownMs": -1,
+            "categoryCooldownMs": -1
+           }
+          }
+         ],
+         "lvl": 40,
+         "potionClasses": [
+          "PotionClassOffensive"
+         ],
+         "mobTypeStats": [
+          {
+           "mobTypes": [
+            "MobTypeDemon"
+           ],
+           "stats": {
+            "14": 180
+           }
+          },
+          {
+           "mobTypes": [
+            "MobTypeDemon"
+           ],
+           "stats": {
+            "15": 180
+           }
+          }
+         ]
+        },
+        {
+         "id": 13442,
+         "type": "ConsumableTypePotion",
+         "stats": [
+          60,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "name": "Mighty Rage Potion",
+         "categoryId": 4,
+         "effectIds": [
+          696085
+         ],
+         "itemEffects": [
+          {
+           "buffId": 17528,
+           "onUse": {
+            "categoryCooldownMs": 120000,
+            "categoryId": 4
+           }
+          }
+         ],
+         "classAllowlist": [
+          "ClassWarrior",
+          "ClassDruid"
+         ],
+         "lvl": 46,
+         "potionClasses": [
+          "PotionClassResource",
+          "PotionClassOffensive"
+         ]
+        },
+        {
+         "id": 13456,
+         "type": "ConsumableTypePotion",
+         "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "name": "Greater Frost Protection Potion",
+         "categoryId": 4,
+         "itemEffects": [
+          {
+           "buffId": 17544,
+           "onUse": {
+            "categoryCooldownMs": 120000,
+            "categoryId": 4
+           }
+          }
+         ],
+         "lvl": 48,
+         "potionClasses": [
+          "PotionClassDefensive"
+         ]
+        },
+        {
+         "id": 13457,
+         "type": "ConsumableTypePotion",
+         "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "name": "Greater Fire Protection Potion",
+         "categoryId": 4,
+         "itemEffects": [
+          {
+           "buffId": 17543,
+           "onUse": {
+            "categoryCooldownMs": 120000,
+            "categoryId": 4
+           }
+          }
+         ],
+         "lvl": 48,
+         "potionClasses": [
+          "PotionClassDefensive"
+         ]
+        },
+        {
+         "id": 13458,
+         "type": "ConsumableTypePotion",
+         "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "name": "Greater Nature Protection Potion",
+         "categoryId": 4,
+         "itemEffects": [
+          {
+           "buffId": 17546,
+           "onUse": {
+            "categoryCooldownMs": 120000,
+            "categoryId": 4
+           }
+          }
+         ],
+         "lvl": 48,
+         "potionClasses": [
+          "PotionClassDefensive"
+         ]
+        },
+        {
+         "id": 13459,
+         "type": "ConsumableTypePotion",
+         "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "name": "Greater Shadow Protection Potion",
+         "categoryId": 4,
+         "itemEffects": [
+          {
+           "buffId": 17548,
+           "onUse": {
+            "categoryCooldownMs": 120000,
+            "categoryId": 4
+           }
+          }
+         ],
+         "lvl": 48,
+         "potionClasses": [
+          "PotionClassDefensive"
+         ]
+        },
+        {
+         "id": 13460,
+         "type": "ConsumableTypePotion",
+         "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "name": "Greater Holy Protection Potion",
+         "categoryId": 4,
+         "itemEffects": [
+          {
+           "buffId": 17545,
+           "onUse": {
+            "categoryCooldownMs": 120000,
+            "categoryId": 4
+           }
+          }
+         ],
+         "lvl": 48,
+         "potionClasses": [
+          "PotionClassDefensive"
+         ]
+        },
+        {
+         "id": 13461,
+         "type": "ConsumableTypePotion",
+         "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "name": "Greater Arcane Protection Potion",
+         "categoryId": 4,
+         "itemEffects": [
+          {
+           "buffId": 17549,
+           "onUse": {
+            "categoryCooldownMs": 120000,
+            "categoryId": 4
+           }
+          }
+         ],
+         "lvl": 48,
+         "potionClasses": [
+          "PotionClassDefensive"
+         ]
+        },
+        {
+         "id": 250932,
+         "type": "ConsumableTypePotion",
+         "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "name": "Minor Spellblasting Potion",
+         "categoryId": 4,
+         "itemEffects": [
+          {
+           "buffId": 1251919,
+           "onUse": {
+            "cooldownMs": -1,
+            "categoryCooldownMs": -1
+           }
+          }
+         ],
+         "lvl": 5,
+         "potionClasses": [
+          "PotionClassOffensive"
+         ]
+        },
+        {
+         "id": 250933,
+         "type": "ConsumableTypePotion",
+         "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          11,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "name": "Lesser Spellblasting Potion",
+         "categoryId": 4,
+         "itemEffects": [
+          {
+           "buffId": 1251922,
+           "onUse": {
+            "cooldownMs": -1,
+            "categoryCooldownMs": -1
+           }
+          }
+         ],
+         "lvl": 15,
+         "potionClasses": [
+          "PotionClassOffensive"
+         ]
+        },
+        {
+         "id": 250934,
+         "type": "ConsumableTypePotion",
+         "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          16,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "name": "Spellblasting Potion",
+         "categoryId": 4,
+         "itemEffects": [
+          {
+           "buffId": 1251923,
+           "onUse": {
+            "cooldownMs": -1,
+            "categoryCooldownMs": -1
+           }
+          }
+         ],
+         "lvl": 25,
+         "potionClasses": [
+          "PotionClassOffensive"
+         ]
+        },
+        {
+         "id": 250935,
+         "type": "ConsumableTypePotion",
+         "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          23,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "name": "Greater Spellblasting Potion",
+         "categoryId": 4,
+         "itemEffects": [
+          {
+           "buffId": 1251924,
+           "onUse": {
+            "cooldownMs": -1,
+            "categoryCooldownMs": -1
+           }
+          }
+         ],
+         "lvl": 35,
+         "potionClasses": [
+          "PotionClassOffensive"
+         ]
+        },
+        {
+         "id": 250936,
+         "type": "ConsumableTypePotion",
+         "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          33,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "name": "Superior Spellblasting Potion",
+         "categoryId": 4,
+         "itemEffects": [
+          {
+           "buffId": 1251931,
+           "onUse": {
+            "cooldownMs": -1,
+            "categoryCooldownMs": -1
+           }
+          }
+         ],
+         "lvl": 45,
+         "potionClasses": [
+          "PotionClassOffensive"
+         ]
+        },
+        {
+         "id": 250937,
+         "type": "ConsumableTypePotion",
+         "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          47,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "name": "Major Spellblasting Potion",
+         "categoryId": 4,
+         "itemEffects": [
+          {
+           "buffId": 1251932,
+           "onUse": {
+            "cooldownMs": -1,
+            "categoryCooldownMs": -1
+           }
+          }
+         ],
+         "lvl": 55,
+         "potionClasses": [
+          "PotionClassOffensive"
+         ]
+        },
+        {
+         "id": 250938,
+         "type": "ConsumableTypePotion",
+         "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          12,
+          12,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "name": "Minor Frenzy Potion",
+         "categoryId": 4,
+         "itemEffects": [
+          {
+           "buffId": 1251933,
+           "onUse": {
+            "cooldownMs": -1,
+            "categoryCooldownMs": -1
+           }
+          }
+         ],
+         "lvl": 5,
+         "potionClasses": [
+          "PotionClassOffensive"
+         ]
+        },
+        {
+         "id": 250939,
+         "type": "ConsumableTypePotion",
+         "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          18,
+          18,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "name": "Lesser Frenzy Potion",
+         "categoryId": 4,
+         "itemEffects": [
+          {
+           "buffId": 1251935,
+           "onUse": {
+            "cooldownMs": -1,
+            "categoryCooldownMs": -1
+           }
+          }
+         ],
+         "lvl": 15,
+         "potionClasses": [
+          "PotionClassOffensive"
+         ]
+        },
+        {
+         "id": 250940,
+         "type": "ConsumableTypePotion",
+         "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          28,
+          28,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "name": "Frenzy Potion",
+         "categoryId": 4,
+         "itemEffects": [
+          {
+           "buffId": 1251936,
+           "onUse": {
+            "cooldownMs": -1,
+            "categoryCooldownMs": -1
+           }
+          }
+         ],
+         "lvl": 25,
+         "potionClasses": [
+          "PotionClassOffensive"
+         ]
+        },
+        {
+         "id": 250941,
+         "type": "ConsumableTypePotion",
+         "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          40,
+          40,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "name": "Greater Frenzy Potion",
+         "categoryId": 4,
+         "itemEffects": [
+          {
+           "buffId": 1251937,
+           "onUse": {
+            "cooldownMs": -1,
+            "categoryCooldownMs": -1
+           }
+          }
+         ],
+         "lvl": 35,
+         "potionClasses": [
+          "PotionClassOffensive"
+         ]
+        },
+        {
+         "id": 250942,
+         "type": "ConsumableTypePotion",
+         "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          56,
+          56,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "name": "Superior Frenzy Potion",
+         "categoryId": 4,
+         "itemEffects": [
+          {
+           "buffId": 1251938,
+           "onUse": {
+            "cooldownMs": -1,
+            "categoryCooldownMs": -1
+           }
+          }
+         ],
+         "lvl": 45,
+         "potionClasses": [
+          "PotionClassOffensive"
+         ]
+        },
+        {
+         "id": 250943,
+         "type": "ConsumableTypePotion",
+         "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          80,
+          80,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "name": "Major Frenzy Potion",
+         "categoryId": 4,
+         "itemEffects": [
+          {
+           "buffId": 1251940,
+           "onUse": {
+            "cooldownMs": -1,
+            "categoryCooldownMs": -1
+           }
+          }
+         ],
+         "lvl": 55,
+         "potionClasses": [
+          "PotionClassOffensive"
+         ]
+        },
+        {
+         "id": 250951,
+         "type": "ConsumableTypePotion",
+         "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "name": "Caustic Smog Potion",
+         "categoryId": 4,
+         "itemEffects": [
+          {
+           "buffId": 1252525,
+           "onUse": {
+            "cooldownMs": -1,
+            "categoryCooldownMs": -1
+           }
+          }
+         ],
+         "lvl": 45,
+         "potionClasses": [
+          "PotionClassOffensive"
+         ]
+        },
+        {
+         "id": 250953,
+         "type": "ConsumableTypePotion",
+         "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "name": "Dragonfire Potion",
+         "categoryId": 4,
+         "itemEffects": [
+          {
+           "buffId": 1252554,
+           "onUse": {
+            "cooldownMs": -1,
+            "categoryCooldownMs": -1
+           }
+          }
+         ],
+         "lvl": 35,
+         "potionClasses": [
+          "PotionClassOffensive"
+         ]
+        },
+        {
+         "id": 250954,
+         "type": "ConsumableTypePotion",
+         "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "name": "Potion of Elemental Purging",
+         "categoryId": 4,
+         "itemEffects": [
+          {
+           "buffId": 1252558,
+           "onUse": {
+            "cooldownMs": -1,
+            "categoryCooldownMs": -1
+           }
+          }
+         ],
+         "lvl": 40,
+         "potionClasses": [
+          "PotionClassOffensive"
+         ],
+         "mobTypeStats": [
+          {
+           "mobTypes": [
+            "MobTypeElemental"
+           ],
+           "stats": {
+            "5": 105
+           }
+          }
+         ]
+        },
+        {
+         "id": 250955,
+         "type": "ConsumableTypePotion",
+         "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "name": "Potion of Beast Slaying",
+         "categoryId": 4,
+         "itemEffects": [
+          {
+           "buffId": 1252559,
+           "onUse": {
+            "cooldownMs": -1,
+            "categoryCooldownMs": -1
+           }
+          }
+         ],
+         "lvl": 40,
+         "potionClasses": [
+          "PotionClassOffensive"
+         ],
+         "mobTypeStats": [
+          {
+           "mobTypes": [
+            "MobTypeBeast"
+           ],
+           "stats": {
+            "14": 180
+           }
+          },
+          {
+           "mobTypes": [
+            "MobTypeBeast"
+           ],
+           "stats": {
+            "15": 180
+           }
+          }
+         ]
+        },
+        {
+         "id": 10646,
+         "type": "ConsumableTypeExplosive",
+         "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "name": "Goblin Sapper Charge",
+         "categoryId": 24,
+         "itemEffects": [
+          {
+           "buffId": 13241,
+           "onUse": {
+            "cooldownMs": 300000,
+            "categoryCooldownMs": 60000,
+            "categoryId": 24
+           }
+          }
+         ],
+         "requiredProfession": "Engineering",
+         "lvl": 41,
+         "reqProfRank": 205
+        },
+        {
+         "id": 12451,
+         "stats": [
+          30,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "name": "Juju Power",
+         "itemEffects": [
+          {
+           "buffId": 16323,
+           "onUse": {
+            "cooldownMs": 60000,
+            "categoryCooldownMs": -1
+           }
+          }
+         ],
+         "lvl": 60,
+         "potionClasses": [
+          "PotionClassOffensive"
+         ],
+         "countsWithElixirs": true
+        },
+        {
+         "id": 12460,
+         "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          40,
+          40,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "name": "Juju Might",
+         "itemEffects": [
+          {
+           "buffId": 16329,
+           "onUse": {
+            "cooldownMs": 60000,
+            "categoryCooldownMs": -1
+           }
+          }
+         ],
+         "lvl": 60,
+         "potionClasses": [
+          "PotionClassOffensive"
+         ],
+         "countsWithElixirs": true
+        },
+        {
+         "id": 5206,
+         "type": "ConsumableTypeOther",
+         "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+         ],
+         "name": "Bogling Root",
+         "categoryId": 102,
+         "itemEffects": [
+          {
+           "buffId": 5665,
+           "onUse": {}
+          }
+         ],
+         "lvl": 12,
+         "potionClasses": [
+          "PotionClassOffensive"
+         ],
+         "countsWithElixirs": true
+        },
+        {
+         "id": 8410,
+         "type": "ConsumableTypeOther",
+         "stats": [
+          25,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "name": "R.O.I.D.S.",
+         "categoryId": 103,
+         "itemEffects": [
+          {
+           "buffId": 10667,
+           "onUse": {
+            "categoryCooldownMs": 3600000,
+            "categoryId": 103
+           }
+          }
+         ],
+         "groupKey": "Zanza",
+         "groupName": "Zanza",
+         "lvl": 1,
+         "potionClasses": [
+          "PotionClassOffensive"
+         ]
+        },
+        {
+         "id": 12217,
+         "type": "ConsumableTypeFood",
+         "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "name": "Dragonbreath Chili",
+         "itemEffects": [
+          {
+           "buffId": 15852,
+           "onUse": {
+            "cooldownMs": -1,
+            "categoryCooldownMs": -1
+           }
+          }
+         ],
+         "lvl": 25
+        },
+        {
+         "id": 13452,
+         "type": "ConsumableTypeElixir",
+         "stats": [
+          0,
+          25,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "name": "Elixir of the Mongoose",
+         "categoryId": 2593,
+         "itemEffects": [
+          {
+           "buffId": 17538,
+           "onUse": {
+            "cooldownMs": -1,
+            "categoryCooldownMs": 3000,
+            "categoryId": 2593
+           }
+          }
+         ],
+         "groupKey": "290/0",
+         "groupName": "Critical Strike",
+         "pseudoStats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "lvl": 46
+        },
+        {
+         "id": 274274,
+         "type": "ConsumableTypeFlask",
+         "stats": [
+          0,
+          0,
+          30,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "name": "Flask of Natural Aggression",
+         "categoryId": 2593,
+         "itemEffects": [
+          {
+           "buffId": 1293741,
+           "onUse": {
+            "categoryCooldownMs": 3000,
+            "categoryId": 2593
+           }
+          }
+         ],
+         "lvl": 55,
+         "zoneStats": [
+          {
+           "zoneIds": [
+            616,
+            16587,
+            16590,
+            16597,
+            16805,
+            16848,
+            16871,
+            17179,
+            17181,
+            17182,
+            17183,
+            17184,
+            17185,
+            17186,
+            17187,
+            17188
+           ],
+           "stats": {
+            "18": 28
+           }
+          }
+         ]
+        },
+        {
+         "id": 20452,
+         "type": "ConsumableTypeFood",
+         "stats": [
+          20,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "name": "Smoked Desert Dumplings",
+         "categoryId": 11,
+         "itemEffects": [
+          {
+           "buffId": 1248401,
+           "onUse": {
+            "cooldownMs": -1,
+            "categoryCooldownMs": -1
+           }
+          }
+         ],
+         "lvl": 45
+        },
+        {
+         "id": 260814,
+         "type": "ConsumableTypeExplosive",
+         "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "name": "SAF-T Clever Dynamite",
+         "categoryId": 24,
+         "itemEffects": [
+          {
+           "buffId": 1269282,
+           "onUse": {
+            "categoryCooldownMs": 60000,
+            "categoryId": 24
+           }
+          }
+         ],
+         "lvl": 50
+        },
+        {
+         "id": 12643,
+         "type": "ConsumableTypeImbue",
+         "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "name": "Dense Weightstone",
+         "itemEffects": [
+          {
+           "buffId": 16622,
+           "onUse": {
+            "cooldownMs": 1000,
+            "categoryCooldownMs": -1
+           }
+          }
+         ],
+         "weaponSubclassMask": 9264,
+         "temporaryEnchant": {
+          "effectId": 1703,
+          "stats": [
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0
+          ],
+          "weaponDamage": 8
+         },
+         "lvl": 35
+        },
+        {
+         "id": 12404,
+         "type": "ConsumableTypeImbue",
+         "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+         ],
+         "name": "Dense Sharpening Stone",
+         "itemEffects": [
+          {
+           "buffId": 16138,
+           "onUse": {
+            "cooldownMs": 1000,
+            "categoryCooldownMs": -1
+           }
+          }
+         ],
+         "weaponSubclassMask": 33219,
+         "temporaryEnchant": {
+          "effectId": 1643,
+          "stats": [
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0,
+           0
+          ],
+          "weaponDamage": 8
+         },
+         "lvl": 35
+        }
+       ],
+       "spellEffects": [
+        {
+         "id": 684732,
+         "spellId": 6612,
+         "type": "EffectTypeResourceGain",
+         "resourceType": "ResourceTypeRage"
+        },
+        {
+         "id": 684733,
+         "spellId": 6613,
+         "type": "EffectTypeResourceGain",
+         "resourceType": "ResourceTypeRage"
+        },
+        {
+         "id": 696085,
+         "spellId": 17528,
+         "type": "EffectTypeResourceGain",
+         "resourceType": "ResourceTypeRage",
+         "durationMs": 20000
+        }
+       ],
+       "itemEffectRandPropPoints": [
+        {
+         "ilvl": 61,
+         "randPropPoints": 45
+        },
+        {
+         "ilvl": 63,
+         "randPropPoints": 46
+        },
+        {
+         "ilvl": 65,
+         "randPropPoints": 47
+        },
+        {
+         "ilvl": 60,
+         "randPropPoints": 44
+        }
+       ]
+      },
+      "name": "Player",
+      "apiVersion": 4,
+      "reactionTimeMaxMs": 350
+     },
+     {},
+     {},
+     {},
+     {}
+    ],
+    "buffs": {}
+   },
+   {
+    "players": [
+     {},
+     {},
+     {},
+     {},
+     {}
+    ],
+    "buffs": {}
+   },
+   {
+    "players": [
+     {},
+     {},
+     {},
+     {},
+     {}
+    ],
+    "buffs": {}
+   },
+   {
+    "players": [
+     {},
+     {},
+     {},
+     {},
+     {}
+    ],
+    "buffs": {}
+   },
+   {
+    "players": [
+     {},
+     {},
+     {},
+     {},
+     {}
+    ],
+    "buffs": {}
+   }
+  ],
+  "numActiveParties": 5,
+  "debuffs": {
+   "curseOfRecklessness": true,
+   "faerieFire": true,
+   "exposeArmor": true,
+   "sunderArmor": true,
+   "giftOfArthas": true
+  },
+  "buffs": {
+   "markOfTheWild": true,
+   "powerWordFortitude": true,
+   "strengthOfEarthTotem": 1,
+   "graceOfAirTotem": 1,
+   "windfuryTotem": true,
+   "leaderOfThePack": true
+  }
+ },
+ "encounter": {
+  "duration": 180,
+  "durationVariation": 5,
+  "executeProportion_20": 0.2,
+  "executeProportion_35": 0.35,
+  "targets": [
+   {
+    "level": 63,
+    "stats": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     320,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     54,
+     0,
+     0,
+     3731,
+     0,
+     1428900,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "minBaseDamage": 6260,
+    "swingSpeed": 2,
+    "parryHaste": true,
+    "id": 31146,
+    "name": "Raid Target",
+    "canCrush": true,
+    "damageSpread": 0.5
+   }
+  ],
+  "apiVersion": 4,
+  "areaTypes": [
+   "AreaTypeForestGrassland",
+   "AreaTypeMountainous"
+  ],
+  "zoneId": 16597
+ },
+ "simOptions": {
+  "randomSeed": "1136588561",
+  "debugFirstIteration": true,
+  "precision": {
+   "targetErrorPct": 0.1,
+   "maxIterationMultiplier": 100
+  }
+ },
+ "type": "SimTypeIndividual",
+ "requestId": "raidSimAsync-f09d56fa659dc2"
+}
