@@ -25,6 +25,12 @@ test('a source turns off by kind, by place and by boss', () => {
 	for (const key of ['raid', 'dungeon/2057', 'dungeon/1584/1']) assert.equal(reason(helm, { sourcesOff: [key] }), null, key);
 });
 
+test('a quest inside a battleground counts as the battleground', () => {
+	const bow = item({ sources: [{ quest: { id: 7181, name: 'The Legend of Korrak', faction: 2, zoneId: 2597 } }] });
+	assert.equal(reason(bow, { sourcesOff: ['battleground/alterac'] }), 'Source');
+	assert.equal(reason(bow, { sourcesOff: ['quest'] }), null);
+});
+
 test('a world boss counts as a raid', () => {
 	const cloak = item({ sources: [{ drop: { npcId: 6109, zoneId: 16 } }] });
 	assert.equal(reason(cloak, { sourcesOff: ['raid'] }), 'Source');

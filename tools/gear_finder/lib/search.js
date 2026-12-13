@@ -1,8 +1,8 @@
 // Finds the best gear under a profile's filters. See the README for the method.
 'use strict';
-const { SLOTS, MAIN_HAND, OFF_HAND } = require('./data');
+const { SLOTS, STATS, MAIN_HAND, OFF_HAND } = require('./data');
 const { Filters, normalizeProfile, STYLES } = require('./filters');
-const { buildPool, RING_2, TRINKET_2 } = require('./pool');
+const { buildPool, enchantSpecial, RING_2, TRINKET_2 } = require('./pool');
 const { illegal, conflict, gearKey, enchantFits } = require('./rules');
 const { combine } = require('./combine');
 const { Meter, average, difference } = require('./meter');
@@ -25,6 +25,7 @@ const SWAP_REACH = 15;
 // How many items of each slot are listed as its next best.
 const NEXT_BEST = 6;
 
+const lesser = (row, best) => !enchantSpecial(row) && STATS.every(({ index }) => (row.stats?.[index] ?? 0) <= (best.stats?.[index] ?? 0));
 const unique = gears => [...new Map(gears.map(gear => [gearKey(gear), gear])).values()];
 const dps = values => {
 	const mean = average(values);
@@ -158,9 +159,9 @@ class StyleSearch {
 			here.forEach((swap, rank) => (swap.shown = rank < NEXT_BEST));
 			swaps.push(...here.filter(swap => swap.shown || swap.predicted > -SWAP_REACH));
 			if (!base[slot]) continue;
-			// An enchant that adds no damage ties with none at all, which tells nothing.
-			const enchants = model.enchantsFor(base[slot], slot).filter(({ value }) => value > 0);
-			const [best] = enchants;
+			// An enchant that adds no damage, or is a lesser version of the best one, tells nothing.
+			const [best] = model.enchantsFor(base[slot], slot);
+			const enchants = model.enchantsFor(base[slot], slot).filter(({ row, value }) => value > 0 && (row === best.row || !lesser(row, best.row)));
 			for (const { row, value } of enchants) {
 				const gear = put(base, slot, { ...base[slot], enchant: row.effectId });
 				if (row.effectId !== base[slot].enchant && value > best.value - SWAP_REACH / 2) swaps.push({ slot, gear, enchantOnly: true, piece: gear[slot], predicted: value - best.value });
@@ -260,9 +261,10 @@ class StyleSearch {
 	// Sims the winner and the swaps that tie with it on new dice, and reports the best with its alternatives.
 	async #verdict(model, { gear, singles, tested }) {
 		const { effort, finalMeter, meter } = this;
-		const close = singles.filter(swap => swap.gain + 2 * swap.error > -effort.tie).slice(0, 8);
+		const close = singles.filter(swap => swap.gain + 2 * swap.error > -effort.tie).map(swap => swap.gear);
 		this.#stage('Simming the winner and its ties on new dice');
-		const contenders = unique([gear, ...close.map(swap => swap.gear)]);
+		// Pieces that do the same are listed with their slot, so one set of each kind is enough here.
+		const contenders = this.#kinds(model, [gear, ...close]).slice(0, 9);
 		const runs = await finalMeter.race(
 			contenders.map(contender => ({ gear: contender })),
 			{ start: Math.min(2000, effort.final), max: effort.final, tie: effort.tie / 4 },

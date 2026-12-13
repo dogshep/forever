@@ -346,7 +346,7 @@ function runPanel() {
 			{ class: 'row' },
 			modeRadio('quick', 'Quick'),
 			modeRadio('thorough', 'Thorough'),
-			h('span', { class: 'quiet' }, mode === 'quick' ? 'A few minutes' : 'Much longer, and finds smaller differences'),
+			h('span', { class: 'quiet' }, mode === 'quick' ? 'About 6 minutes for both styles' : 'About 35 minutes, finds smaller differences'),
 		),
 	);
 }

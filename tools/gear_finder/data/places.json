@@ -22,6 +22,7 @@
 	"battlegrounds": {
 		"alterac": {
 			"name": "Alterac Valley",
+			"zone": 2597,
 			"factions": [
 				729,
 				730
@@ -36,6 +37,7 @@
 		},
 		"arathi": {
 			"name": "Arathi Basin",
+			"zone": 3358,
 			"factions": [
 				509,
 				510
@@ -48,6 +50,7 @@
 		},
 		"warsong": {
 			"name": "Warsong Gulch",
+			"zone": 3277,
 			"factions": [
 				889,
 				890

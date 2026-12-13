@@ -33,7 +33,7 @@ The result lists each slot's item, enchant and source, the next best items with 
 
 - An item stays while at least one of its sources is on.
 - PvP gear counts as PvP even when a vendor sells it.
-- World bosses, raid reputations and quests for raid drops count as raids.
+- World bosses, raid reputations and quests for raid drops count as raids. Quests inside a battleground count as that battleground.
 - An item with no known source is off until you turn **Unknown source** on, own it, or look it up on Wowhead.
 - The lookup runs only when you press its button. It sends item ids and nothing else, and keeps the answers in `.engine/wowhead.json`.
 - A ban covers one version of an item. **Ban every version** covers all items with that name.
@@ -84,7 +84,8 @@ damage does. `bench/dice.js` measures how many.
 
 No sim can try every set, as there are about 10^30. The result is the best set found, and these are its limits:
 
-- Quick finds differences of about 0.2% of your damage. Thorough finds about 0.1%.
+- Quick finds differences of about 0.2% of your damage, in about 6 minutes for both styles on a 16-thread PC. Thorough
+  finds about 0.1%, in about 35 minutes. It also searches from three starting points.
 - Items that do the same damage are shown as one, with the others listed as **Same damage**.
 - Some effects are not in the sim, and some proc rates are estimates. The result marks those items.
 - The search tells the sim to use on-use items its own rotation leaves out, and marks them.

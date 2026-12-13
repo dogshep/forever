@@ -17,7 +17,7 @@ const KINDS = {
 	crafted: 'Crafting',
 	vendor: 'Vendors',
 	rep: 'Reputation',
-	battleground: 'Battleground vendors',
+	battleground: 'Battlegrounds',
 	rank: 'PvP rank gear',
 	unknown: 'Unknown source',
 };
@@ -26,7 +26,8 @@ const RAID_ZONE = 2;
 
 const WOWHEAD_PROFESSIONS = { 164: 2, 165: 8, 171: 1, 186: 9, 197: 11, 202: 4, 333: 3 };
 
-const battleground = (key, side) => ({ path: ['battleground', key], label: `Battleground: ${places.battlegrounds[key].name}`, side });
+const battleground = (key, side, what = '') => ({ path: ['battleground', key], label: `Battleground: ${places.battlegrounds[key].name}${what}`, side });
+const battlegroundAt = zoneId => Object.keys(places.battlegrounds).find(key => places.battlegrounds[key].zone === zoneId);
 
 class Sources {
 	/** @param wowhead ids to lookup results, for the items the sim's database has no source for. */
@@ -107,6 +108,7 @@ class Sources {
 	#drop(zoneId, npcId, who) {
 		if (!zoneId && !npcId) return { path: ['world', 'any'], label: 'World drop', side: 0 };
 		const from = npcId ? String(npcId) : (who ?? 'other');
+		if (battlegroundAt(zoneId)) return battleground(battlegroundAt(zoneId), 0);
 		const label = `${who ?? 'Drop'}${zoneId ? ` (${this.data.zoneName(zoneId)})` : ''}`;
 		if (places.worldBosses[npcId]) return { path: ['raid', 'world-bosses', from], label, side: 0 };
 		const kind = { [DUNGEON_ZONE]: 'dungeon', [RAID_ZONE]: 'raid' }[this.data.zones.get(zoneId)?.instanceType] ?? 'world';
@@ -116,6 +118,7 @@ class Sources {
 	#quest({ name, zoneId, faction }) {
 		const label = `Quest: ${name}`;
 		const side = faction ?? 0;
+		if (battlegroundAt(zoneId)) return battleground(battlegroundAt(zoneId), side, ` (quest: ${name})`);
 		if (this.data.zones.get(zoneId)?.instanceType === RAID_ZONE) return { path: ['raid', String(zoneId), 'quests'], label, side };
 		if (places.raidQuests.includes(name)) return { path: ['raid', 'quests'], label, side };
 		return { path: ['quest', this.data.zones.has(zoneId) ? String(zoneId) : 'other'], label, side };
