@@ -15,7 +15,7 @@ const { Aborted } = require('./engine');
 // iterations a set gets on the way and at the end, and `tie` the damage below which two sets are called equal.
 const EFFORTS = {
 	quick: { start: 125, stats: 2000, items: 1000, keep: 6, plainWeapons: 15, trinketPairs: 10, weaponPairs: 12, setLoss: 60, sets: 200, climb: 2000, race: 4000, rounds: 3, swaps: 150, pairSwaps: 120, starts: 1, final: 10000, tie: 1 },
-	thorough: { start: 250, stats: 6000, items: 3000, keep: 10, plainWeapons: 30, trinketPairs: 28, weaponPairs: 40, setLoss: 100, sets: 800, climb: 8000, race: 16000, rounds: 5, swaps: 400, pairSwaps: 600, starts: 3, final: 40000, tie: 0.5 },
+	thorough: { start: 250, stats: 6000, items: 3000, keep: 10, plainWeapons: 30, trinketPairs: 28, weaponPairs: 40, setLoss: 100, sets: 400, climb: 4000, race: 16000, rounds: 4, swaps: 300, pairSwaps: 400, starts: 3, final: 40000, tie: 0.5 },
 };
 const SEARCH_SEED = 1;
 // The final numbers roll new dice, so a set that won on lucky dice is found out.

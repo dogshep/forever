@@ -6241,8 +6241,8 @@
  "encounter": {
   "duration": 180,
   "durationVariation": 5,
-  "executeProportion_20": 0.2,
-  "executeProportion_35": 0.35,
+  "executeProportion20": 0.2,
+  "executeProportion35": 0.35,
   "targets": [
    {
     "level": 63,

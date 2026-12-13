@@ -6,12 +6,25 @@ const protobuf = require('protobufjs');
 let protoDir = path.join(__dirname, '..', '..', '..', 'proto');
 const GOOGLE_DIR = path.dirname(require.resolve('protobufjs/package.json'));
 
+// protobufjs keeps the underscore before a digit, as in executeProportion_20. The sim's site drops it, and each side
+// would skip the other's spelling without a word, so the fields get the site's.
+function nameAsSite(namespace) {
+	for (const child of namespace.nestedArray) if (child.nestedArray) nameAsSite(child);
+	for (const field of namespace.fieldsArray ?? []) {
+		if (!/_\d/.test(field.name)) continue;
+		namespace.remove(field);
+		field.name = field.name.replace(/_(\d)/g, '$1');
+		namespace.add(field);
+	}
+}
+
 let root;
 function loadRoot() {
 	if (!root) {
 		root = new protobuf.Root();
 		root.resolvePath = (_, target) => path.join(target.startsWith('google/') ? GOOGLE_DIR : protoDir, target);
 		root.loadSync('api.proto');
+		nameAsSite(root);
 		root.resolveAll();
 	}
 	return root;

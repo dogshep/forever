@@ -5,6 +5,7 @@ const { readCharacter, capturedFor } = require('../lib/character');
 const { GameData } = require('../lib/data');
 const { normalizeProfile } = require('../lib/filters');
 const { Setup } = require('../lib/setup');
+const { encode, decode, toJson } = require('../lib/proto');
 const dualWield = require('../setups/dual_wield.json');
 const twoHanded = require('../setups/two_handed.json');
 
@@ -45,6 +46,22 @@ test('text that is no fury export is refused with a reason', () => {
 	assert.throws(() => readCharacter('{}'), /no character/);
 	assert.throws(() => readCharacter(exported(player => Object.assign(player, { class: 'ClassMage' }))), /not a DPS warrior/);
 	assert.throws(() => readCharacter(exported(player => Object.assign(player, { rotation: { type: 'TypeAuto' } }))), /no rotation/);
+});
+
+test('every field of a request reaches the engine, spelled as the site spells it', () => {
+	const data = new GameData();
+	const { raid, encounter, simOptions } = dualWield;
+	const request = structuredClone({ raid, encounter, simOptions });
+	const kept = toJson('RaidSimRequest', decode('RaidSimRequest', encode('RaidSimRequest', request)));
+	assert.equal(kept.encounter.executeProportion20, 0.2);
+	const lost = (from, to, path = '') =>
+		Object.entries(from).flatMap(([key, value]) => {
+			if (to?.[key] === undefined) return [`${path}.${key}`];
+			return value && typeof value === 'object' ? lost(value, to[key], `${path}.${key}`) : [];
+		});
+	assert.deepEqual(lost(request, kept), []);
+	const settings = new Setup('dual_wield', data, normalizeProfile(), dualWield).settings([]);
+	assert.deepEqual([settings.encounter.executeProportion20, settings.encounter.executeProportion35], [0.2, 0.35]);
 });
 
 test('the fight moves to the zone picked, and the items it favors say so', () => {
