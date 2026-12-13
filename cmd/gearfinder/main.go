@@ -10,6 +10,7 @@ import (
 	"log"
 	"net/http"
 	_ "net/http/pprof"
+	"os"
 	"sync"
 	"time"
 
@@ -29,7 +30,14 @@ const pollTimeout = 5 * time.Minute
 
 func main() {
 	host := flag.String("host", "localhost:3334", "address to serve on")
+	untilStdinCloses := flag.Bool("until-stdin-closes", false, "stop when stdin closes, which it does when the program that started this one ends")
 	flag.Parse()
+	if *untilStdinCloses {
+		go func() {
+			io.Copy(io.Discard, os.Stdin)
+			os.Exit(0)
+		}()
+	}
 	sim.RegisterAll()
 
 	handle("/raidSim", core.RunRaidSim)
