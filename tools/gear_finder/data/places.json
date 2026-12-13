@@ -1,0 +1,66 @@
+{
+	"worldBosses": {
+		"6109": "Azuregos",
+		"12397": "Lord Kazzak",
+		"14887": "Ysondre",
+		"14888": "Lethon",
+		"14889": "Emeriss",
+		"14890": "Taerar"
+	},
+	"raidFactions": {
+		"270": "Zandalar Tribe",
+		"749": "Hydraxian Waterlords",
+		"910": "Brood of Nozdormu"
+	},
+	"raidQuests": [
+		"For All To See",
+		"Victory for the Horde",
+		"Victory for the Alliance",
+		"The Lord of Blackrock",
+		"Celebrating Good Times"
+	],
+	"battlegrounds": {
+		"alterac": {
+			"name": "Alterac Valley",
+			"factions": [
+				729,
+				730
+			],
+			"itemNames": "Frostwolf|Stormpike",
+			"vendors": {
+				"13216": "Gaelden Hammersmith",
+				"13217": "Thanthaldis Snowgleam",
+				"13218": "Grunnda Wolfheart",
+				"13219": "Jekyll Flandring"
+			}
+		},
+		"arathi": {
+			"name": "Arathi Basin",
+			"factions": [
+				509,
+				510
+			],
+			"itemNames": "^(Highlander|Defiler)'s |of Arathor",
+			"vendors": {
+				"15126": "Rutherford Twing",
+				"15127": "Samuel Hawke"
+			}
+		},
+		"warsong": {
+			"name": "Warsong Gulch",
+			"factions": [
+				889,
+				890
+			],
+			"itemNames": "^(Outrider|Sentinel)'s ",
+			"vendors": {
+				"14753": "Illiyana Moonblaze",
+				"14754": "Kelm Hargunth"
+			}
+		}
+	},
+	"pvpNames": {
+		"1": "^(Premier )?((Grand |Field )?Marshal|Knight(-Lieutenant|-Captain|-Champion)?|Lieutenant Commander|Sergeant Major|Master Sergeant|Stormpike|Sentinel|Highlander)\\b",
+		"2": "^(Premier )?((High )?Warlord|General|Champion|Centurion|Legionnaire|Blood Guard|Stone Guard|First Sergeant|Senior Sergeant|Frostwolf|Outrider|Defiler)\\b"
+	}
+}

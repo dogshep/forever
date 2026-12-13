@@ -4,7 +4,7 @@
 	"description": "Finds the best fury warrior gear under source and item filters.",
 	"scripts": {
 		"start": "node gear_finder.js",
-		"test": "node --test"
+		"test": "node --test \"test/*.test.js\""
 	},
 	"dependencies": {
 		"protobufjs": "8.8.1"
