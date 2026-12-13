@@ -155,6 +155,7 @@ func (action *APLActionGroupReference) Finalize(rot *APLRotation) {
 
 func (action *APLActionGroupReference) Reset(sim *Simulation) {
 	// No need to reset inner actions manually - the main APL rotation handles that
+	action.passLines.wake()
 }
 
 func (action *APLActionGroupReference) IsReady(sim *Simulation) bool {

@@ -496,6 +496,7 @@ func (rot *APLRotation) reset(sim *Simulation) {
 	rot.interruptChannelIf = nil
 	rot.allowChannelRecastOnInterrupt = false
 	rot.evalGeneration++ // Invalidate any variable caches from previous iteration or initialization
+	rot.passLines.wake()
 	if rot.resetActions == nil {
 		rot.resetActions = rot.allAPLActions()
 	}
@@ -653,18 +654,11 @@ func (apl *APLRotation) getNextAction(sim *Simulation) *APLAction {
 		return apl.controllingActions[len(apl.controllingActions)-1].GetNextAction(sim)
 	}
 
-	held := apl.unit.queuedSpellHoldsCasts(sim)
-	onGCD := apl.unit.GCD.TimeToReady(sim) > MaxSpellQueueWindow
-	for _, i := range apl.passLines.get(apl.unit, apl.priorityList, onGCD) {
-		action := apl.priorityList[i]
-		apl.lookLine = i
-		if !(held && action.heldByQueuedSpell(sim)) && action.readyInPass(sim) {
-			return action
-		}
+	action := apl.passLines.firstReady(sim, apl.unit, apl.priorityList, &apl.lookLine)
+	if action == nil {
+		apl.lookLine = -1
 	}
-
-	apl.lookLine = -1
-	return nil
+	return action
 }
 
 // The pass's first action. With the spell queued after a hardcast due and no major cooldown ready to go

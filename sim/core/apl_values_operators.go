@@ -615,6 +615,8 @@ type APLValueAnd struct {
 	folded   bool       // foldConstants has set readVals and result.
 	readVals []APLValue // The values read in order, without the constants that read true.
 	result   bool       // The And's value once readVals all read true: false when a constant false ends them.
+
+	lastFalse int // The index in readVals of the value that decided the last pass's read (readInPass).
 }
 
 func (value *APLValueAnd) GetInnerValues() []APLValue {
@@ -646,6 +648,8 @@ type APLValueOr struct {
 	folded   bool       // foldConstants has set readVals and result.
 	readVals []APLValue // The values read in order, without the constants that read false.
 	result   bool       // The Or's value once readVals all read false: true when a constant true ends them.
+
+	lastTrue int // The index in readVals of the value that decided the last pass's read (readInPass).
 }
 
 func (value *APLValueOr) GetInnerValues() []APLValue {
