@@ -10,6 +10,8 @@ import (
 
 type OnApplyEffects func(aura *Aura, sim *Simulation, target *Unit, spell *Spell)
 type ApplySpellResults func(sim *Simulation, target *Unit, spell *Spell)
+
+// Draws no random number and leaves no state changed, or the spell sets ExpectedDamageWrites.
 type ExpectedDamageCalculator func(sim *Simulation, target *Unit, spell *Spell, useSnapshot bool) *SpellResult
 type CanCastCondition func(sim *Simulation, target *Unit) bool
 
@@ -74,6 +76,7 @@ type SpellConfig struct {
 	// Optional field. Calculates expected average damage.
 	ExpectedInitialDamage ExpectedDamageCalculator
 	ExpectedTickDamage    ExpectedDamageCalculator
+	ExpectedDamageWrites  bool // The calculators roll or write state, so a rotation pass never leaves them unread.
 
 	Dot    DotConfig
 	Hot    DotConfig
@@ -158,9 +161,10 @@ type Spell struct {
 	hitRanges      []*hitRanges
 	splitHitRanges [][]*hitRanges
 
-	SpellMetrics      []SpellMetrics
-	splitSpellMetrics [][]SpellMetrics // Used to split metrics by some condition.
-	casts             int              // Sum of casts on all targets, for efficient CPM calculation
+	SpellMetrics       []SpellMetrics
+	splitSpellMetrics  [][]SpellMetrics    // Used to split metrics by some condition.
+	splitActionMetrics []splitMetricsEntry // Each split's entry in the unit's metrics, looked up again when the split's action ID changes.
+	casts              int                 // Sum of casts on all targets, for efficient CPM calculation
 
 	// Performs the actions of this spell.
 	ApplyEffects ApplySpellResults
@@ -169,6 +173,7 @@ type Spell struct {
 	expectedInitialDamageInternal ExpectedDamageCalculator
 	expectedTickDamageInternal    ExpectedDamageCalculator
 	expecting                     bool // While an expected-damage call runs: BonusVariance and WholeHitVariance do not roll.
+	expectedDamageWrites          bool
 
 	// The current or most recent cast data.
 	CurCast Cast
@@ -214,6 +219,7 @@ type Spell struct {
 
 	resultCache SpellResultCache
 	resultSlice SpellResultSlice
+	travels     *PendingActionPool[travel] // The spell's landings, built at its first launch.
 
 	dots   DotArray
 	aoeDot *Dot
@@ -331,6 +337,7 @@ func (unit *Unit) RegisterSpell(config SpellConfig) *Spell {
 
 		expectedInitialDamageInternal: config.ExpectedInitialDamage,
 		expectedTickDamageInternal:    config.ExpectedTickDamage,
+		expectedDamageWrites:          config.ExpectedDamageWrites,
 
 		BonusHitPercent:          config.BonusHitPercent,
 		BonusCritPercent:         config.BonusCritPercent,
@@ -372,7 +379,7 @@ func (unit *Unit) RegisterSpell(config SpellConfig) *Spell {
 		MaxCharges:   config.Charges,
 		RechargeTime: config.RechargeTime,
 
-		resultCache: make(SpellResultCache, 1),
+		resultCache: SpellResultCache{results: make(map[*Unit]*SpellResult, 1)},
 		resultSlice: make(SpellResultSlice, 0, 1),
 	}
 
@@ -620,11 +627,10 @@ func (spell *Spell) finalize() {
 }
 
 func (spell *Spell) reset(sim *Simulation) {
-	for i := range spell.splitSpellMetrics {
-		for j := range spell.SpellMetrics {
-			spell.splitSpellMetrics[i][j] = SpellMetrics{}
-		}
+	for _, splitMetrics := range spell.splitSpellMetrics {
+		clear(splitMetrics)
 	}
+	spell.resultCache.reset()
 	spell.casts = 0
 	spell.creditedEntryPath = ""
 	if spell.rechargeTimer != nil {
@@ -667,12 +673,27 @@ func (spell *Spell) doneIteration() {
 	}
 
 	if len(spell.splitSpellMetrics) == 1 {
-		spell.Unit.Metrics.addSpellMetrics(spell, spell.ActionID, spell.SpellMetrics, spell.hitRanges)
+		spell.addSplitMetrics(0, spell.ActionID, spell.SpellMetrics, spell.hitRanges)
 	} else {
 		for i, spellMetrics := range spell.splitSpellMetrics {
-			spell.Unit.Metrics.addSpellMetrics(spell, spell.ActionID.WithTag(int32(i)), spellMetrics, spell.splitHitRanges[i])
+			spell.addSplitMetrics(i, spell.ActionID.WithTag(int32(i)), spellMetrics, spell.splitHitRanges[i])
 		}
 	}
+}
+
+func (spell *Spell) addSplitMetrics(split int, actionID ActionID, spellMetrics []SpellMetrics, ranges []*hitRanges) {
+	if spell.splitActionMetrics == nil {
+		spell.splitActionMetrics = make([]splitMetricsEntry, len(spell.splitSpellMetrics))
+	}
+	entry := &spell.splitActionMetrics[split]
+	if entry.metrics == nil || entry.actionID != actionID {
+		entry.actionID = actionID
+		entry.metrics = spell.Unit.Metrics.spellActionMetrics(spell, actionID, spellMetrics, ranges)
+		if entry.metrics == nil {
+			return
+		}
+	}
+	spell.Unit.Metrics.addSpellMetrics(spell, entry.metrics, spellMetrics)
 }
 
 func (spell *Spell) rangesToRecord(target *Unit, value float64) *hitRanges {
@@ -809,8 +830,8 @@ func (spell *Spell) CanCast(sim *Simulation, target *Unit) bool {
 	return spell.meetsCost(sim, false)
 }
 
-// The checks casting and queueing share ahead of their timer checks. While moving only instant casts
-// are possible.
+// The checks casting and queueing share besides their timer and cost checks. They change no state, so a
+// caller may run them in any order before the cost check. While moving only instant casts are possible.
 func (spell *Spell) canStart(sim *Simulation, target *Unit) bool {
 	return spell != nil && spell.CanCompleteCast(sim, target, false) &&
 		!spell.Flags.Matches(SpellFlagSwapped) &&

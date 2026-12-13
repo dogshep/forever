@@ -365,6 +365,7 @@ func (dot *Dot) cancelTick(sim *Simulation) {
 	}
 }
 
+// Queues a new tick action at the given time.
 func (dot *Dot) scheduleTick(sim *Simulation, at time.Duration) {
 	pa := dot.spareTick
 	dot.spareTick = nil

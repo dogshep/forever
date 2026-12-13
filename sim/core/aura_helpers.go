@@ -174,134 +174,138 @@ func (config *ProcTrigger) rolls(sim *Simulation, unit *Unit, dpm *DynamicProcMa
 	return heard && sim.Proc(unit.ModifiedProcChance(config.ProcSpellClassFlags, chance), config.Name)
 }
 
+// A handler call waiting a batch window, with a copy of the hit's result.
 type deferredProc struct {
-	pa        PendingAction
 	spell     *Spell
 	result    SpellResult
 	hasResult bool
-	cleanUp   func(*Simulation)
+}
+
+// One trigger's state, shared by the callbacks it sets on its aura.
+type procListener struct {
+	config   ProcTrigger
+	unit     *Unit
+	icdOwner *Unit
+	icd      Cooldown
+	dpm      *DynamicProcManager
+	deferred *PendingActionPool[deferredProc]
+}
+
+// Whether the trigger hears the spell: the spell lacks the suppress flag of the trigger's side and passes the
+// trigger's spell checks.
+func (pl *procListener) hears(spell *Spell, suppressed SpellFlag, tick bool) bool {
+	return !spell.Flags.Matches(suppressed) && pl.config.matchesSpell(spell, tick)
+}
+
+func (pl *procListener) icdBlocks(sim *Simulation) bool {
+	return pl.icd.Duration != 0 && !pl.icd.IsReady(sim)
+}
+
+func (pl *procListener) startICD(sim *Simulation) {
+	if pl.config.ICD == 0 {
+		return
+	}
+	pl.icd.Set(sim.CurrentTime + pl.icdOwner.ModifiedProcCooldown(pl.config.ProcSpellClassFlags, pl.config.ICD))
+}
+
+func (pl *procListener) applyHandler(sim *Simulation, spell *Spell, result *SpellResult) {
+	if pl.config.TriggerImmediately {
+		pl.config.Handler(sim, spell, result)
+		return
+	}
+
+	dp := deferredProc{spell: spell, hasResult: result != nil}
+	if result != nil {
+		// Snapshot the result: the original may be reused before the handler runs.
+		dp.result = *result
+		dp.result.inUse = true
+	}
+	pl.deferred.Add(sim, sim.CurrentTime+SpellBatchWindow, ActionPriorityDOT, dp)
+}
+
+func (pl *procListener) runDeferred(sim *Simulation, dp *deferredProc) {
+	result := &dp.result
+	if !dp.hasResult {
+		result = nil
+	}
+	pl.config.Handler(sim, dp.spell, result)
+}
+
+// The checks a hit faces once the trigger hears its spell: outcome, damage, ICD, condition and the roll. A hit
+// that passes starts the ICD and fires the handler.
+func (pl *procListener) onHit(sim *Simulation, spell *Spell, result *SpellResult) {
+	config := &pl.config
+	if config.Outcome != OutcomeEmpty {
+		if !result.Outcome.Matches(config.Outcome) {
+			return
+		}
+	}
+	if config.RequireDamageDealt && result.Damage == 0 {
+		return
+	}
+	if config.RequireDamageComponent && result.Damage == 0 && !spell.hasDot(result.Target) {
+		return
+	}
+	if pl.icdBlocks(sim) {
+		return
+	}
+	if config.ExtraCondition != nil && !config.ExtraCondition(sim, spell, result) {
+		return
+	}
+	if !config.rolls(sim, pl.unit, pl.dpm, spell, result) {
+		return
+	}
+
+	pl.startICD(sim)
+	pl.applyHandler(sim, spell, result)
 }
 
 func (procAura *Aura) AttachProcTriggerCallback(unit *Unit, config ProcTrigger) {
-	var icd Cooldown
+	if config.ProcChance == 0 {
+		config.ProcChance = 1
+	}
+	pl := &procListener{
+		config:   config,
+		unit:     unit,
+		icdOwner: unit,
+		dpm:      config.DPM,
+	}
+	pl.deferred = NewPendingActionPool(pl.runDeferred)
 	if config.ICD != 0 {
-		icd = Cooldown{
+		pl.icd = Cooldown{
 			Timer:    unit.NewTimer(),
 			Duration: config.ICD,
 		}
-		procAura.Icd = &icd
+		procAura.Icd = &pl.icd
 	}
-	icdOwner := unit
 	if config.Caster != nil {
-		icdOwner = config.Caster
+		pl.icdOwner = config.Caster
 	}
-	startICD := func(sim *Simulation) {
-		if config.ICD == 0 {
-			return
-		}
-		icd.Set(sim.CurrentTime + icdOwner.ModifiedProcCooldown(config.ProcSpellClassFlags, config.ICD))
-	}
-
-	var dpm *DynamicProcManager
 	if config.DPM != nil {
-		dpm = config.DPM
 		procAura.Dpm = config.DPM
-	}
-
-	handler := config.Handler
-	var freeDeferred []*deferredProc
-
-	applyHandler := func(sim *Simulation, spell *Spell, result *SpellResult) {
-		if config.TriggerImmediately {
-			handler(sim, spell, result)
-			return
-		}
-
-		// Deferred-proc records come from a per-trigger free list and return to it when they fire or
-		// are cleaned up.
-		var dp *deferredProc
-		if n := len(freeDeferred); n > 0 {
-			dp = freeDeferred[n-1]
-			freeDeferred = freeDeferred[:n-1]
-		} else {
-			dp = &deferredProc{}
-			release := func() {
-				dp.spell = nil
-				freeDeferred = append(freeDeferred, dp)
-			}
-			dp.pa.OnAction = func(sim *Simulation) {
-				res := &dp.result
-				if !dp.hasResult {
-					res = nil
-				}
-				handler(sim, dp.spell, res)
-				release()
-			}
-			dp.cleanUp = func(sim *Simulation) { release() }
-		}
-		dp.spell = spell
-		dp.hasResult = result != nil
-		if result != nil {
-			// Snapshot the result: the original may be reused before the handler runs.
-			dp.result = *result
-			dp.result.inUse = true
-		}
-		dp.pa.NextActionAt = sim.CurrentTime + SpellBatchWindow
-		dp.pa.Priority = ActionPriorityDOT
-		dp.pa.CleanUp = dp.cleanUp
-		sim.AddPendingAction(&dp.pa)
-	}
-
-	callback := func(sim *Simulation, spell *Spell, result *SpellResult, tick bool) {
-		if !config.matchesSpell(spell, tick) {
-			return
-		}
-		if config.Outcome != OutcomeEmpty {
-			if !result.Outcome.Matches(config.Outcome) {
-				return
-			}
-		}
-		if config.RequireDamageDealt && result.Damage == 0 {
-			return
-		}
-		if config.RequireDamageComponent && result.Damage == 0 && !spell.hasDot(result.Target) {
-			return
-		}
-		if icd.Duration != 0 && !icd.IsReady(sim) {
-			return
-		}
-		if config.ExtraCondition != nil && !config.ExtraCondition(sim, spell, result) {
-			return
-		}
-		if !config.rolls(sim, unit, dpm, spell, result) {
-			return
-		}
-
-		startICD(sim)
-		applyHandler(sim, spell, result)
-	}
-
-	if config.ProcChance == 0 {
-		config.ProcChance = 1
 	}
 
 	// The caster's procs skip a spell flagged Suppress Caster Procs, its cast included, and the target's
 	// skip one flagged Suppress Target Procs. The hit still reaches every other listener, rage and health
 	// included.
-	skipping := func(suppressed SpellFlag, tick bool) func(aura *Aura, sim *Simulation, spell *Spell, result *SpellResult) {
-		return func(_ *Aura, sim *Simulation, spell *Spell, result *SpellResult) {
-			if spell.Flags.Matches(suppressed) {
-				return
-			}
-			callback(sim, spell, result, tick)
+	dealt := func(_ *Aura, sim *Simulation, spell *Spell, result *SpellResult) {
+		if pl.hears(spell, SpellFlagSuppressCasterProcs, false) {
+			pl.onHit(sim, spell, result)
 		}
 	}
-	dealt := skipping(SpellFlagSuppressCasterProcs, false)
-	taken := skipping(SpellFlagSuppressTargetProcs, false)
+	taken := func(_ *Aura, sim *Simulation, spell *Spell, result *SpellResult) {
+		if pl.hears(spell, SpellFlagSuppressTargetProcs, false) {
+			pl.onHit(sim, spell, result)
+		}
+	}
 	// Only the damage ticks the caster deals are measured as reaching every listener (EV-0226).
 	// TODO: Ingame test needed -- whether a proc's heal ticks, and the ticks a unit takes, reach a listener that cannot
 	// proc from procs. The sim treats them as hits.
-	tickDealt := skipping(SpellFlagSuppressCasterProcs, true)
+	tickDealt := func(_ *Aura, sim *Simulation, spell *Spell, result *SpellResult) {
+		if pl.hears(spell, SpellFlagSuppressCasterProcs, true) {
+			pl.onHit(sim, spell, result)
+		}
+	}
 
 	if config.Callback.Matches(CallbackOnSpellHitDealt) {
 		procAura.OnSpellHitDealt = dealt
@@ -320,43 +324,43 @@ func (procAura *Aura) AttachProcTriggerCallback(unit *Unit, config ProcTrigger) 
 	}
 	if config.Callback.Matches(CallbackOnCastComplete) {
 		procAura.OnCastComplete = func(aura *Aura, sim *Simulation, spell *Spell) {
-			if spell.Flags.Matches(SpellFlagSuppressCasterProcs) || !config.matchesSpell(spell, false) {
+			if !pl.hears(spell, SpellFlagSuppressCasterProcs, false) {
 				return
 			}
-			if icd.Duration != 0 && !icd.IsReady(sim) {
+			if pl.icdBlocks(sim) {
 				return
 			}
 			// No result exists for a cast, so a condition here can only look at the spell.
-			if config.ExtraCondition != nil && !config.ExtraCondition(sim, spell, nil) {
+			if pl.config.ExtraCondition != nil && !pl.config.ExtraCondition(sim, spell, nil) {
 				return
 			}
-			if !config.rolls(sim, unit, nil, nil, nil) {
+			if !pl.config.rolls(sim, pl.unit, nil, nil, nil) {
 				return
 			}
 
-			startICD(sim)
-			applyHandler(sim, spell, nil)
+			pl.startICD(sim)
+			pl.applyHandler(sim, spell, nil)
 		}
 	}
 	if config.Callback.Matches(CallbackOnApplyEffects) {
 		procAura.OnApplyEffects = func(aura *Aura, sim *Simulation, target *Unit, spell *Spell) {
-			if !config.matchesSpell(spell, false) {
+			if !pl.config.matchesSpell(spell, false) {
 				return
 			}
-			if icd.Duration != 0 && !icd.IsReady(sim) {
+			if pl.icdBlocks(sim) {
 				return
 			}
 			emptyResult := spell.NewResult(target)
 			defer spell.DisposeResult(emptyResult)
-			if config.ExtraCondition != nil && !config.ExtraCondition(sim, spell, emptyResult) {
+			if pl.config.ExtraCondition != nil && !pl.config.ExtraCondition(sim, spell, emptyResult) {
 				return
 			}
-			if !config.rolls(sim, unit, nil, nil, nil) {
+			if !pl.config.rolls(sim, pl.unit, nil, nil, nil) {
 				return
 			}
 
-			startICD(sim)
-			applyHandler(sim, spell, emptyResult)
+			pl.startICD(sim)
+			pl.applyHandler(sim, spell, emptyResult)
 		}
 	}
 	if config.Callback.Matches(CallbackOnPeriodicDamageTaken) {
@@ -371,19 +375,19 @@ func (procAura *Aura) AttachProcTriggerCallback(unit *Unit, config ProcTrigger) 
 	if config.Callback.Matches(CallbackOnTargetDies | CallbackOnKill) {
 		deathResult := &SpellResult{}
 		onDeath := func(aura *Aura, sim *Simulation, target *Unit) {
-			if icd.Duration != 0 && !icd.IsReady(sim) {
+			if pl.icdBlocks(sim) {
 				return
 			}
 			*deathResult = SpellResult{Target: target}
-			if config.ExtraCondition != nil && !config.ExtraCondition(sim, nil, deathResult) {
+			if pl.config.ExtraCondition != nil && !pl.config.ExtraCondition(sim, nil, deathResult) {
 				return
 			}
-			if !config.rolls(sim, unit, nil, nil, nil) {
+			if !pl.config.rolls(sim, pl.unit, nil, nil, nil) {
 				return
 			}
 
-			startICD(sim)
-			applyHandler(sim, nil, deathResult)
+			pl.startICD(sim)
+			pl.applyHandler(sim, nil, deathResult)
 		}
 		if config.Callback.Matches(CallbackOnTargetDies) {
 			procAura.OnTargetDies = onDeath

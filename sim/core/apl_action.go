@@ -12,6 +12,10 @@ type APLAction struct {
 	spell     *Spell // The spell a cast action casts or queues, whose queue check runs before the condition.
 	entryPath string // The path of the config entry the action runs for; empty outside APL rotations.
 	rot       *APLRotation
+
+	gate          *passGate // What a rotation pass reads to find the action waiting without reading its condition (apl_pass.go).
+	neverReady    bool      // The condition is a constant false, or the action runs a group with no actions.
+	skipCondition bool      // The condition is a constant true, so it goes unread.
 }
 
 func (action *APLAction) Finalize(rot *APLRotation) {
@@ -27,7 +31,32 @@ func (action *APLAction) Finalize(rot *APLRotation) {
 }
 
 func (action *APLAction) IsReady(sim *Simulation) bool {
-	return (action.condition == nil || action.condition.GetBool(sim)) && action.impl.IsReady(sim)
+	return action.conditionHolds(sim) && action.impl.IsReady(sim)
+}
+
+// Whether the condition reads true. A constant condition goes unread.
+func (action *APLAction) conditionHolds(sim *Simulation) bool {
+	return !action.neverReady && (action.condition == nil || action.skipCondition || action.condition.GetBool(sim))
+}
+
+// Marks a constant condition as neverReady or skipCondition, and sets up the constant reads of the action's
+// values (foldConstants). Runs once the rotation is finalized.
+func (action *APLAction) foldCondition() {
+	for _, value := range action.impl.GetAPLValues() {
+		foldConstants(value)
+	}
+	constant := action.condition == nil
+	if !constant && foldConstants(action.condition) {
+		var holds bool
+		if constant = constantRead(func() { holds = action.condition.GetBool(nil) }); constant {
+			action.neverReady, action.skipCondition = !holds, holds
+		}
+	}
+	// A group with no actions is not ready and reads nothing. A condition read ahead of it may fill a variable's
+	// cache, so only a constant one goes unread.
+	if group, ok := action.impl.(*APLActionGroupReference); ok && constant && (group.group == nil || len(group.group.actions) == 0) {
+		action.neverReady = true
+	}
 }
 
 // Whether a queued spell holds back the action's cast, which is then not ready whatever its condition says.
