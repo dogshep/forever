@@ -153,10 +153,12 @@ type passLine struct {
 	cd, sharedCD     *Timer        // The cooldowns of the spell the line casts.
 	minRage, maxRage float64
 
-	index   int  // The line's index in its list.
-	onGCD   bool // Read while the GCD runs beyond the spell queue window: not passedOverOnGCD.
-	limited bool // Whether the line has limits: its condition changes no state, so it may go unread.
-	timed   bool // Whether falseUntil can tell when the condition may turn true.
+	index   int       // The line's index in its list, or of the group reference the line belongs to.
+	inGroup int       // The line's index in group.
+	group   *APLGroup // The group of a reference without a condition, whose lines stand in its place.
+	onGCD   bool      // Read while the GCD runs beyond the spell queue window: not passedOverOnGCD.
+	limited bool      // Whether the line has limits: its condition changes no state, so it may go unread.
+	timed   bool      // Whether falseUntil can tell when the condition may turn true.
 }
 
 // The time between two questions to falseUntil for a line. Most answers hold for the rest of the iteration.
@@ -184,8 +186,12 @@ func (lines *passLines) firstReady(sim *Simulation, unit *Unit, actions []*APLAc
 		if lookLine != nil {
 			*lookLine = line.index
 		}
-		if action := actions[line.index]; !(held && action.heldByQueuedSpell(sim)) && line.readyInPass(sim, action) {
-			return action
+		action := actions[line.index]
+		if line.group != nil {
+			action = line.group.actions[line.inGroup]
+		}
+		if !(held && action.heldByQueuedSpell(sim)) && line.readyInPass(sim, action) {
+			return actions[line.index]
 		}
 	}
 	return nil
@@ -201,28 +207,45 @@ func (lines *passLines) wake() {
 func (lines *passLines) build(unit *Unit, actions []*APLAction) {
 	lines.lines = lines.lines[:0]
 	for i, action := range actions {
-		if action.neverReady {
-			continue
-		}
-		if buffs, ok := action.impl.(*APLActionCastAllStatBuffCooldowns); ok && len(buffs.allSubactions) == 0 {
-			continue
-		}
-		line := passLine{
-			wakeAt: startingCDTime, askAt: startingCDTime, cd: &alwaysReady, sharedCD: &alwaysReady, minRage: math.Inf(-1), maxRage: math.Inf(1),
-			index: i, onGCD: !action.passedOverOnGCD(unit),
-		}
-		if gate := action.gate; gate != nil && gate.expects == nil && !slices.ContainsFunc(gate.canCast, checkWritesMana) {
-			line.limited = true
-			line.timed = readsTime(action.condition)
-			line.minRage, line.maxRage = rageLimits(action.condition, unit)
-			if gate.spell != nil {
-				line.cd = Ternary(gate.spell.CD.Timer != nil, gate.spell.CD.Timer, line.cd)
-				line.sharedCD = Ternary(gate.spell.SharedCD.Timer != nil, gate.spell.SharedCD.Timer, line.sharedCD)
-			}
-		}
-		lines.lines = append(lines.lines, line)
+		lines.add(unit, action, passLine{index: i})
 	}
 	lines.changes, lines.built = unit.gcdChanges, true
+}
+
+// Adds the line of an action, or those of the group a reference without a condition runs. at holds the line's place.
+func (lines *passLines) add(unit *Unit, action *APLAction, at passLine) {
+	if action.neverReady {
+		return
+	}
+	switch impl := action.impl.(type) {
+	case *APLActionCastAllStatBuffCooldowns:
+		if len(impl.allSubactions) == 0 {
+			return
+		}
+	case *APLActionGroupReference:
+		if at.group == nil && impl.group != nil && (action.condition == nil || action.skipCondition) {
+			for i, groupAction := range impl.group.actions {
+				lines.add(unit, groupAction, passLine{index: at.index, group: impl.group, inGroup: i})
+			}
+			return
+		}
+	}
+
+	line := at
+	line.wakeAt, line.askAt = startingCDTime, startingCDTime
+	line.cd, line.sharedCD = &alwaysReady, &alwaysReady
+	line.minRage, line.maxRage = math.Inf(-1), math.Inf(1)
+	line.onGCD = !action.passedOverOnGCD(unit)
+	if gate := action.gate; gate != nil && gate.expects == nil && !slices.ContainsFunc(gate.canCast, checkWritesMana) {
+		line.limited = true
+		line.timed = readsTime(action.condition)
+		line.minRage, line.maxRage = rageLimits(action.condition, unit)
+		if gate.spell != nil {
+			line.cd = Ternary(gate.spell.CD.Timer != nil, gate.spell.CD.Timer, line.cd)
+			line.sharedCD = Ternary(gate.spell.SharedCD.Timer != nil, gate.spell.SharedCD.Timer, line.sharedCD)
+		}
+	}
+	lines.lines = append(lines.lines, line)
 }
 
 // Whether a Can Cast of the spell can mark the pass as waiting on mana. The current cost a cost check also writes
