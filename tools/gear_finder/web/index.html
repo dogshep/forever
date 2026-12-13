@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Fury gear finder</title>
+		<link rel="icon" href="data:," />
+		<link rel="stylesheet" href="/style.css" />
+	</head>
+	<body>
+		<header class="top">
+			<h1>Fury gear finder</h1>
+			<p id="version"></p>
+			<p class="credit">Built on <a href="https://github.com/wowsims/forever" target="_blank" rel="noreferrer">WoWSims Forever</a></p>
+		</header>
+		<div class="layout">
+			<aside id="filters" aria-label="Filters"></aside>
+			<main id="results" aria-live="polite"></main>
+		</div>
+		<div id="toast" role="status"></div>
+		<script src="/app.js" type="module"></script>
+	</body>
+</html>
