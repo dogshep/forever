@@ -117,7 +117,6 @@ func (spell *Spell) castFailureHelper(sim *Simulation, message string, vals ...a
 }
 
 func (spell *Spell) makeCastFunc(config CastConfig) CastSuccessFunc {
-	// Runs at the cast end of every hardcast of the spell.
 	completeHardcast := func(sim *Simulation, target *Unit) {
 		if sim.Log != nil && !spell.Flags.Matches(SpellFlagNoLogs) {
 			spell.Unit.Log(sim, "Completed cast %s", spell.ActionID)

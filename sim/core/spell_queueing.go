@@ -116,7 +116,6 @@ func (spell *Spell) CanQueue(sim *Simulation, target *Unit) bool {
 		return false
 	}
 
-	// The timer checks go first as they are cheap. No check before meetsCost may change state, as an early return skips it.
 	if !spell.canStart(sim, target) {
 		return false
 	}

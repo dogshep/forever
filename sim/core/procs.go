@@ -314,8 +314,7 @@ func (character *Character) newDynamicProcManagerWithDynamicProcMaskDynamicProcC
 	return &dpm
 }
 
-// What weaponProcManagerFrom builds a manager from besides the rate: the speed each hand's hits roll
-// on, and the chance and mask it is given.
+// What newDynamicWeaponProcManager reads besides the rate.
 type weaponProcInputs struct {
 	mhSpeed, ohSpeed, rangedSpeed float64
 	rangedOnly                    bool
@@ -323,33 +322,19 @@ type weaponProcInputs struct {
 	procMask                      ProcMask
 }
 
-func (character *Character) currentWeaponProcInputs(fixedProcChance float64, procMask ProcMask) weaponProcInputs {
-	aa := &character.AutoAttacks
-	in := weaponProcInputs{
-		mhSpeed:         aa.mh.SwingSpeed,
-		ohSpeed:         aa.offHandProcSpeed(),
-		rangedSpeed:     aa.ranged.SwingSpeed,
-		fixedProcChance: fixedProcChance,
-		procMask:        procMask,
-	}
-	if !aa.AutoSwingMelee && !aa.AutoSwingRanged {
-		// With no auto attack, only ranged hits roll, on the ranged slot's weapon speed: a caster's wand shots.
-		in.rangedOnly = true
-		in.rangedSpeed = character.WeaponFromRanged().SwingSpeed
-	}
-	return in
-}
-
-// Builds the weapon managers for one rate, each set of inputs once: a manager holds no state, and
-// weapon swaps go back and forth between a few sets. The managers share their slices, so only a
-// manager from newDynamicWeaponProcManager is appended to.
+// Builds a rate's weapon managers once for each set of inputs, so a weapon swap back to a set reuses
+// its manager. A manager holds no state, and nothing appends to these managers' shared slices.
 func (character *Character) weaponProcManagers(ppm float64) func(fixedProcChance float64, procMask ProcMask) DynamicProcManager {
 	built := map[weaponProcInputs]DynamicProcManager{}
 	return func(fixedProcChance float64, procMask ProcMask) DynamicProcManager {
-		in := character.currentWeaponProcInputs(fixedProcChance, procMask)
+		aa := &character.AutoAttacks
+		in := weaponProcInputs{aa.mh.SwingSpeed, aa.offHandProcSpeed(), aa.ranged.SwingSpeed, false, fixedProcChance, procMask}
+		if !aa.AutoSwingMelee && !aa.AutoSwingRanged {
+			in.rangedOnly, in.rangedSpeed = true, character.WeaponFromRanged().SwingSpeed
+		}
 		dpm, ok := built[in]
 		if !ok {
-			dpm = character.weaponProcManagerFrom(ppm, in)
+			dpm = character.newDynamicWeaponProcManager(ppm, fixedProcChance, procMask)
 			built[in] = dpm
 		}
 		return dpm
@@ -357,17 +342,16 @@ func (character *Character) weaponProcManagers(ppm float64) func(fixedProcChance
 }
 
 func (character *Character) newDynamicWeaponProcManager(ppm float64, fixedProcChance float64, procMask ProcMask) DynamicProcManager {
-	return character.weaponProcManagerFrom(ppm, character.currentWeaponProcInputs(fixedProcChance, procMask))
-}
-
-func (character *Character) weaponProcManagerFrom(ppm float64, in weaponProcInputs) DynamicProcManager {
-	fixedProcChance, procMask, rangedSpeed := in.fixedProcChance, in.procMask, in.rangedSpeed
 	if (ppm != 0) && (fixedProcChance != 0) {
 		panic("Cannot simultaneously specify both a ppm and a fixed proc chance!")
 	}
 
-	if in.rangedOnly {
+	aa := character.AutoAttacks
+	rangedSpeed := aa.ranged.SwingSpeed
+	if !aa.AutoSwingMelee && !aa.AutoSwingRanged {
+		// With no auto attack, only ranged hits roll, on the ranged slot's weapon speed: a caster's wand shots.
 		procMask &= ProcMaskRanged
+		rangedSpeed = character.WeaponFromRanged().SwingSpeed
 	}
 
 	dpm := DynamicProcManager{procMasks: make([]ProcMask, 0, 2), procChances: []DynamicProc{}}
@@ -389,8 +373,8 @@ func (character *Character) weaponProcManagerFrom(ppm float64, in weaponProcInpu
 		chances = append(chances, staticProc{chance: speed})
 	}
 
-	mergeOrAppend(in.mhSpeed, procMask&^ProcMaskRanged&^ProcMaskMeleeOH) // "everything else", even if not explicitly flagged MH
-	mergeOrAppend(in.ohSpeed, procMask&ProcMaskMeleeOH)
+	mergeOrAppend(aa.mh.SwingSpeed, procMask&^ProcMaskRanged&^ProcMaskMeleeOH) // "everything else", even if not explicitly flagged MH
+	mergeOrAppend(aa.offHandProcSpeed(), procMask&ProcMaskMeleeOH)
 	mergeOrAppend(rangedSpeed, procMask&ProcMaskRanged)
 
 	for i := range chances {

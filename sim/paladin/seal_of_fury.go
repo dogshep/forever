@@ -37,7 +37,7 @@ func (paladin *Paladin) registerSealOfFury(_ int32, rank *spelldata.Spell) {
 			if result.Landed() {
 				tauntAuras.Get(target).Activate(sim)
 			}
-			// The outcome is never dealt, so the spell's result goes back to it here.
+			// The outcome is never dealt, so the result goes back to the spell here.
 			spell.DisposeResult(result)
 		}
 
@@ -83,17 +83,15 @@ func (paladin *Paladin) registerSealOfFury(_ int32, rank *spelldata.Spell) {
 	procConfig := spelldata.SpellConfig(&paladin.Unit, procRank, spelldata.Melee(core.ProcMaskMeleeMHSpecial), spelldata.Proc(), spelldata.Flags(core.SpellFlagProc))
 	procConfig.ClassSpellMask = SpellMaskSealOfFuryProc
 	procConfig.TakenBonusCoefficient = procCoefficient
-	// The proc and the echo's copy queue their hits on one pool.
-	hits := core.NewPendingActionPool(func(sim *core.Simulation, hit *sealDeal) {
-		hit.spell.DealDamage(sim, hit.result)
-		if paladin.PseudoStats.CanBlock && hit.result.Damage > 0 {
-			pendingShield = hit.result.Damage * shieldShare
+	shieldFromHit := func(sim *core.Simulation, result *core.SpellResult) {
+		if paladin.PseudoStats.CanBlock && result.Damage > 0 {
+			pendingShield = result.Damage * shieldShare
 			shield.Activate(sim)
 		}
-	})
+	}
 	procConfig.ApplyEffects = func(sim *core.Simulation, target *core.Unit, spell *core.Spell) {
 		result := spell.CalcDamage(sim, target, damage+procCoefficient*spell.SpellDamage(target), spell.OutcomeMeleeSpecialCritOnly)
-		hits.Add(sim, sim.CurrentTime+core.SpellBatchWindow, core.ActionPriorityLow, sealDeal{spell, result})
+		paladin.dealAfterBatch(sim, spell, result, shieldFromHit)
 	}
 	procSpell := paladin.RegisterSpell(procConfig)
 	echoSpell := paladin.registerEchoHit(procConfig, echoOfFuryID)
