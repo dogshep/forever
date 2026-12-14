@@ -6085,7 +6085,7 @@
      0,
      0,
      0,
-     320,
+     337.47,
      0,
      0,
      0,
@@ -6112,13 +6112,14 @@
      0,
      0
     ],
-    "minBaseDamage": 6260,
-    "swingSpeed": 2,
+    "minBaseDamage": 5085.15,
+    "swingSpeed": 3,
     "parryHaste": true,
     "id": 31146,
     "name": "Raid Target",
     "canCrush": true,
-    "damageSpread": 0.5
+    "damageSpread": 0.116,
+    "creatureMeleeDamageMod": 1.05
    }
   ],
   "apiVersion": 4,
